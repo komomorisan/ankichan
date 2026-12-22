@@ -7,4 +7,37 @@
 .form-select {
     // the unprefixed version wasn't added until Chrome 81
     -webkit-appearance: none;
+    border-radius: var(--border-radius);
+    padding: 0.45rem 0.75rem;
+    background-color: var(--canvas-inset);
+    border-color: var(--border-subtle);
+    transition:
+        border-color var(--transition) ease,
+        background-color var(--transition) ease,
+        box-shadow var(--transition) ease;
+
+    &:hover:not(:disabled):not(:focus) {
+        border-color: var(--border);
+    }
+
+    &:focus {
+        border-color: var(--border-focus);
+        box-shadow: 0 0 0 3px var(--shadow-focus);
+    }
+}
+
+.form-check-input {
+    border-radius: 6px;
+    transition:
+        background-color var(--transition) ease,
+        border-color var(--transition) ease,
+        box-shadow var(--transition) ease;
+
+    &:focus {
+        box-shadow: 0 0 0 3px var(--shadow-focus);
+    }
+}
+
+.form-switch .form-check-input {
+    border-radius: var(--border-radius-large);
 }
