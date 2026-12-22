@@ -3,7 +3,16 @@ Copyright: Anki Software, LLC and contributors
 License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 -->
 <script lang="ts">
-    import { getDeckNames } from "@generated/backend";
+    import type { DeckTreeNode } from "@generated/anki/decks_pb";
+    import { SetDeckCollapsedRequest_Scope } from "@generated/anki/decks_pb";
+    import {
+        addDeck,
+        deckTree,
+        newDeck,
+        setCurrentDeck,
+        setDeckCollapsed,
+        studiedToday,
+    } from "@generated/backend";
     import { bridgeCommand } from "@tslib/bridgecommand";
     import { onMount } from "svelte";
 
@@ -18,38 +27,113 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         learnCount: number;
         reviewCount: number;
         filtered: boolean;
-        collapsed: boolean;
         hasChildren: boolean;
     }
 
     let decks: DeckRow[] = [];
+    let studiedMessage = "";
     let loading = true;
     let errorMessage = "";
     let collapsedIds = new Set<string>();
 
-    function toggleCollapse(id: string): void {
-        if (collapsedIds.has(id)) {
-            collapsedIds.delete(id);
-        } else {
-            collapsedIds.add(id);
+    function flattenTree(
+        node: DeckTreeNode,
+        out: DeckRow[],
+        collapsed: Set<string>,
+    ): void {
+        const idStr = node.deckId.toString();
+        // Root DeckTreeNode has deckId 0 and empty name.
+        if (node.name && idStr !== "0") {
+            const parts = node.name.split("::");
+            if (node.collapsed) {
+                collapsed.add(idStr);
+            }
+            out.push({
+                id: idStr,
+                name: node.name,
+                displayName: parts[parts.length - 1],
+                depth: Math.max(0, node.level - 1),
+                newCount: node.newCount,
+                learnCount: node.learnCount,
+                reviewCount: node.reviewCount,
+                filtered: node.filtered,
+                hasChildren: node.children.length > 0,
+            });
         }
-        collapsedIds = new Set(collapsedIds);
+        for (const child of node.children) {
+            flattenTree(child, out, collapsed);
+        }
     }
 
-    function openDeck(id: string): void {
-        bridgeCommand(`open:${id}`);
+    async function loadDecks(): Promise<void> {
+        loading = true;
+        errorMessage = "";
+        try {
+            const now = BigInt(Math.floor(Date.now() / 1000));
+            const [tree, studied] = await Promise.all([
+                deckTree({ now }),
+                studiedToday({}, { alertOnError: false }).catch(() => null),
+            ]);
+            const nextCollapsed = new Set<string>();
+            const nextDecks: DeckRow[] = [];
+            flattenTree(tree, nextDecks, nextCollapsed);
+            decks = nextDecks;
+            collapsedIds = nextCollapsed;
+            studiedMessage = studied?.val ?? "";
+        } catch (err) {
+            errorMessage = err instanceof Error ? err.message : String(err);
+        } finally {
+            loading = false;
+        }
+    }
+
+    async function toggleCollapse(id: string): Promise<void> {
+        const collapsed = !collapsedIds.has(id);
+        if (collapsed) {
+            collapsedIds.add(id);
+        } else {
+            collapsedIds.delete(id);
+        }
+        collapsedIds = new Set(collapsedIds);
+        try {
+            await setDeckCollapsed({
+                deckId: BigInt(id),
+                collapsed,
+                scope: SetDeckCollapsedRequest_Scope.REVIEWER,
+            });
+        } catch (err) {
+            errorMessage = err instanceof Error ? err.message : String(err);
+        }
+    }
+
+    async function openDeck(id: string): Promise<void> {
+        try {
+            await setCurrentDeck({ did: BigInt(id) });
+            window.location.href = "/overview";
+        } catch {
+            bridgeCommand(`open:${id}`);
+        }
     }
 
     function openOptions(id: string): void {
-        bridgeCommand(`opts:${id}`);
+        window.location.href = `/deck-options/${id}`;
     }
 
-    function createDeck(): void {
-        bridgeCommand("add");
+    async function createDeck(): Promise<void> {
+        const name = window.prompt("New deck name:")?.trim();
+        if (!name) return;
+        try {
+            const deck = await newDeck({});
+            deck.name = name;
+            await addDeck(deck);
+            await loadDecks();
+        } catch (err) {
+            errorMessage = err instanceof Error ? err.message : String(err);
+        }
     }
 
     function importFile(): void {
-        bridgeCommand("import");
+        window.location.href = "/import-page";
     }
 
     function getShared(): void {
@@ -68,32 +152,8 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         return false;
     }
 
-    onMount(async () => {
-        try {
-            const resp = await getDeckNames({ includeFiltered: true });
-            const raw = resp.names ?? [];
-            const nameSet = new Set(raw.map((r) => r.name));
-            decks = raw.map((r) => {
-                const parts = r.name.split("::");
-                const hasChildren = [...nameSet].some((n) => n.startsWith(`${r.name}::`));
-                return {
-                    id: String(r.id),
-                    name: r.name,
-                    displayName: parts[parts.length - 1],
-                    depth: parts.length - 1,
-                    newCount: 0,
-                    learnCount: 0,
-                    reviewCount: 0,
-                    filtered: false,
-                    collapsed: false,
-                    hasChildren,
-                };
-            });
-        } catch (err) {
-            errorMessage = err instanceof Error ? err.message : String(err);
-        } finally {
-            loading = false;
-        }
+    onMount(() => {
+        loadDecks();
     });
 
     $: visibleDecks = decks.filter((d) => !isHidden(d, decks));
@@ -168,6 +228,10 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
             </ul>
         {/if}
     </section>
+
+    {#if studiedMessage}
+        <p class="status-text studied-today">{studiedMessage}</p>
+    {/if}
 
     <footer class="bottom-actions">
         <button type="button" class="action-pill" on:click={getShared}>Get Shared</button>
