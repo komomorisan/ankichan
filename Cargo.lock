@@ -219,6 +219,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "ankichan-desktop"
+version = "0.0.0"
+dependencies = [
+ "anki",
+ "anki_proto",
+ "anyhow",
+ "axum",
+ "bytes",
+ "clap",
+ "futures",
+ "once_cell",
+ "prost",
+ "rand 0.10.3",
+ "regex",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "tower-http 0.7.1",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "anstream"
 version = "0.6.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"

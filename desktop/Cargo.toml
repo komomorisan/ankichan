@@ -1,0 +1,33 @@
+[package]
+name = "ankichan-desktop"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+rust-version.workspace = true
+description = "Rust + WebView (Tauri-compatible) desktop shell for Anki with Python/PyQt add-on compatibility host"
+
+[dependencies]
+anki = { workspace = true, features = ["rustls"] }
+anki_proto.workspace = true
+anyhow.workspace = true
+axum.workspace = true
+bytes.workspace = true
+clap.workspace = true
+futures.workspace = true
+once_cell.workspace = true
+prost.workspace = true
+rand.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["process", "io-util"] }
+tokio-util.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+reqwest = { workspace = true, features = ["json"] }
+tempfile.workspace = true

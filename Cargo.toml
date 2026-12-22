@@ -10,6 +10,7 @@ members = [
   "build/configure",
   "build/ninja_gen",
   "build/runner",
+  "desktop",
   "ftl",
   "pylib/rsbridge",
   "rslib",
