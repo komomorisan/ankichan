@@ -577,8 +577,8 @@ async fn handle_favicon(State(state): State<AppState>) -> Response<Body> {
     serve_file_with_headers(&full, None, None).await
 }
 
-async fn handle_root(State(state): State<AppState>) -> Response<Body> {
-    serve_sveltekit_index(&state, "deck-browser").await
+async fn handle_root() -> impl IntoResponse {
+    axum::response::Redirect::temporary("/deck-browser")
 }
 
 async fn handle_catch_all(

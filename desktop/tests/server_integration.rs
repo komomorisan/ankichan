@@ -58,7 +58,11 @@ async fn server_routes_csp_auth_and_named_rpc() {
     let client = reqwest::Client::new();
 
     // Collection is not open yet -> 503.
-    let res = client.get(format!("{base}/_anki/readyz")).send().await.unwrap();
+    let res = client
+        .get(format!("{base}/_anki/readyz"))
+        .send()
+        .await
+        .unwrap();
     assert_eq!(res.status(), StatusCode::SERVICE_UNAVAILABLE);
 
     // Bridge shim is served as JS.
@@ -113,6 +117,18 @@ async fn server_routes_csp_auth_and_named_rpc() {
         .unwrap()
         .to_string();
     assert_eq!(csp, "frame-ancestors 'none'");
+
+    // Root redirects to /deck-browser so SvelteKit client router never lands on /.
+    let no_redirect = reqwest::Client::builder()
+        .redirect(reqwest::redirect::Policy::none())
+        .build()
+        .unwrap();
+    let res = no_redirect.get(format!("{base}/")).send().await.unwrap();
+    assert_eq!(res.status(), StatusCode::TEMPORARY_REDIRECT);
+    assert_eq!(
+        res.headers().get("location").unwrap().to_str().unwrap(),
+        "/deck-browser"
+    );
 
     handle.abort();
 }
