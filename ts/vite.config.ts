@@ -43,7 +43,7 @@ const viteConfig = defineViteConfig({
         svarFullscreenWorkaround,
         sveltekit({
             // preprocess() slows things down by about 10%, but allows us to use :global { ... }
-            preprocess: [vitePreprocess(), preprocess()],
+            preprocess: [vitePreprocess({ script: true }), preprocess({ typescript: false })],
             adapter: adapter(
                 { pages: "../out/sveltekit", fallback: "index.html", precompress: false },
             ),

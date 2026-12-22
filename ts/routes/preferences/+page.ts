@@ -7,8 +7,12 @@ import type { PageLoad } from "./$types";
 const CONFIG_KEY = "experimentalFeatures";
 
 async function getPreferences() {
-    const resp = await getColConfig(CONFIG_KEY);
-    return resp ?? {};
+    try {
+        const resp = await getColConfig(CONFIG_KEY);
+        return resp ?? {};
+    } catch {
+        return {};
+    }
 }
 
 export const load = (async () => {
