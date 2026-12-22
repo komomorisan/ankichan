@@ -37,9 +37,17 @@ async function postProtoInner(
     opChangesType: number,
     signal?: AbortSignal,
 ): Promise<Uint8Array> {
+    const headers: Record<string, string> = {
+        "Content-Type": "application/binary",
+        "Anki-Op-Changes": opChangesType.toString(),
+    };
+    const token = (globalThis as { __ANKICHAN_API_TOKEN?: string }).__ANKICHAN_API_TOKEN;
+    if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
+    }
     const result = await fetch(url, {
         method: "POST",
-        headers: { "Content-Type": "application/binary", "Anki-Op-Changes": opChangesType.toString() },
+        headers,
         body: body as Uint8Array<ArrayBuffer>,
         signal,
     });

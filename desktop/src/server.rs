@@ -134,7 +134,9 @@ pub fn build_router(state: AppState) -> Router {
         .with_state(state)
 }
 
-pub async fn start_server(state: AppState) -> anyhow::Result<(SocketAddr, tokio::task::JoinHandle<()>)> {
+pub async fn start_server(
+    state: AppState,
+) -> anyhow::Result<(SocketAddr, tokio::task::JoinHandle<()>)> {
     let addr: SocketAddr = format!("{}:{}", state.config.host, state.config.port).parse()?;
     let listener = tokio::net::TcpListener::bind(addr).await?;
     let local_addr = listener.local_addr()?;
@@ -265,7 +267,10 @@ async fn handle_readyz(State(state): State<AppState>) -> impl IntoResponse {
 async fn handle_bridge_shim() -> impl IntoResponse {
     Response::builder()
         .status(StatusCode::OK)
-        .header(header::CONTENT_TYPE, "application/javascript; charset=utf-8")
+        .header(
+            header::CONTENT_TYPE,
+            "application/javascript; charset=utf-8",
+        )
         .header(header::CACHE_CONTROL, "no-store")
         .body(Body::from(BRIDGE_SHIM_JS))
         .unwrap()
@@ -371,7 +376,9 @@ async fn handle_addon_menus(State(state): State<AppState>) -> Response<Body> {
     if let Some(host) = state.addon_host.as_ref() {
         match host.get_menus().await {
             Ok(menus) => return Json(menus).into_response(),
-            Err(err) => return (StatusCode::INTERNAL_SERVER_ERROR, err.to_string()).into_response(),
+            Err(err) => {
+                return (StatusCode::INTERNAL_SERVER_ERROR, err.to_string()).into_response()
+            }
         }
     }
     Json(json!({ "menus": {} })).into_response()
@@ -393,7 +400,9 @@ async fn handle_addon_invoke(
     if let Some(host) = state.addon_host.as_ref() {
         match host.invoke_menu_action(&req.action_id).await {
             Ok(val) => return Json(val).into_response(),
-            Err(err) => return (StatusCode::INTERNAL_SERVER_ERROR, err.to_string()).into_response(),
+            Err(err) => {
+                return (StatusCode::INTERNAL_SERVER_ERROR, err.to_string()).into_response()
+            }
         }
     }
     (StatusCode::NOT_FOUND, "add-on host disabled").into_response()
@@ -428,7 +437,9 @@ async fn handle_addon_widget_event(
             .await
         {
             Ok(val) => return Json(val).into_response(),
-            Err(err) => return (StatusCode::INTERNAL_SERVER_ERROR, err.to_string()).into_response(),
+            Err(err) => {
+                return (StatusCode::INTERNAL_SERVER_ERROR, err.to_string()).into_response()
+            }
         }
     }
     (StatusCode::NOT_FOUND, "add-on host disabled").into_response()
@@ -480,7 +491,11 @@ async fn handle_backend_rpc(
                 .unwrap_or_else(|_| "backend error".to_string());
             (StatusCode::INTERNAL_SERVER_ERROR, msg).into_response()
         }
-        None => (StatusCode::NOT_FOUND, format!("unknown RPC method: {method}")).into_response(),
+        None => (
+            StatusCode::NOT_FOUND,
+            format!("unknown RPC method: {method}"),
+        )
+            .into_response(),
     }
 }
 
@@ -601,12 +616,30 @@ async fn serve_sveltekit_index(state: &AppState, route: &str) -> Response<Body> 
             csp::untrusted_sveltekit_csp(port, hash.as_deref()),
         )
     } else {
-        (csp::strip_csp_meta(&raw), csp::TRUSTED_PAGE_CSP.to_string())
+        let stripped = csp::strip_csp_meta(&raw);
+        let injected = inject_desktop_shim(&stripped, &state.config.api_token);
+        (injected, csp::TRUSTED_PAGE_CSP.to_string())
     };
     Response::builder()
         .status(StatusCode::OK)
         .header(header::CONTENT_TYPE, "text/html; charset=utf-8")
-        .header("Content-Security-Policy", HeaderValue::from_str(&csp_header).unwrap())
+        .header(
+            "Content-Security-Policy",
+            HeaderValue::from_str(&csp_header).unwrap(),
+        )
         .body(Body::from(body))
         .unwrap()
+}
+
+fn inject_desktop_shim(html: &[u8], api_token: &str) -> Vec<u8> {
+    let snippet = format!(
+        "<script>globalThis.__ANKICHAN_API_TOKEN=\"{api_token}\";</script><script src=\"/_anki/bridge-shim.js\"></script>"
+    );
+    let text = String::from_utf8_lossy(html);
+    if text.contains("</head>") {
+        text.replacen("</head>", &format!("{snippet}</head>"), 1)
+            .into_bytes()
+    } else {
+        format!("{snippet}{text}").into_bytes()
+    }
 }
