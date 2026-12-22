@@ -102,6 +102,18 @@ impl Backend {
         &self.tr
     }
 
+    pub fn is_collection_open(&self) -> bool {
+        self.col.lock().unwrap().is_some()
+    }
+
+    pub fn media_dir(&self) -> Option<std::path::PathBuf> {
+        self.col
+            .lock()
+            .unwrap()
+            .as_ref()
+            .map(|col| col.media_folder.clone())
+    }
+
     pub fn run_db_command_bytes(&self, input: &[u8]) -> result::Result<Vec<u8>, Vec<u8>> {
         self.db_command(input).map_err(|err| {
             let backend_err = err.into_protobuf(&self.tr);
