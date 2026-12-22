@@ -4,7 +4,7 @@
 [![Documentation](https://img.shields.io/badge/docs-dev--docs.ankiweb.net-blue)](https://dev-docs.ankiweb.net/en/latest/)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=ankitects_anki&metric=coverage)](https://sonarcloud.io/summary/new_code?id=ankitects_anki)
 
-Ankichan is a foolish experimental Anki fork transitioned to Rust with backwards python compatibility.
+Ankichan is a foolish experimental Anki fork transitioned fully to Rust with backwards python compatibility.
 
 ## About
 
