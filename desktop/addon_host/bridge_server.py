@@ -94,6 +94,11 @@ class BridgeServer:
             sub_path = str(params["sub_path"])
             return {"file_path": self.addon_manager.match_web_export(addon, sub_path)}
 
+        if method == "get_compat_report":
+            from aqt_shim import get_compat_report
+
+            return get_compat_report()
+
         if method == "shutdown":
             return {"ok": True}
 
