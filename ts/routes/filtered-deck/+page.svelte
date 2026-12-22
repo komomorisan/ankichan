@@ -3,147 +3,157 @@ Copyright: Anki Software, LLC and contributors
 License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 -->
 <script lang="ts">
+    import { Button, Checkbox, Field, Select, Text } from "@svar-ui/svelte-core";
     import { bridgeCommand } from "@tslib/bridgecommand";
-
-    import Switch from "#lib/components/Switch.svelte";
 
     let name = "Filtered Deck";
     let search = "is:due";
-    let limit = 100;
-    let order = "oldest";
+    let limit: string | number = 100;
+    let order: string | number = "random";
+    let enableSecond = false;
+    let search2 = "";
+    let limit2: string | number = 20;
+    let order2: string | number = "random";
     let reschedule = true;
+    let allowEmpty = false;
+
+    const orderOptions = [
+        { id: "random", label: "Random" },
+        { id: "oldest", label: "Oldest seen first" },
+        { id: "increasing", label: "Increasing intervals" },
+        { id: "decreasing", label: "Decreasing intervals" },
+        { id: "lapses", label: "Most lapses" },
+        { id: "added", label: "Order added" },
+        { id: "due", label: "Order due" },
+    ];
 
     function build(): void {
         bridgeCommand(
-            `filteredDeck:build:${JSON.stringify({ name, search, limit, order, reschedule })}`,
+            `filteredDeck:build:${JSON.stringify({
+                name,
+                search,
+                limit: Number(limit),
+                order,
+                enableSecond,
+                search2,
+                limit2: Number(limit2),
+                order2,
+                reschedule,
+                allowEmpty,
+            })}`,
         );
-    }
-
-    function cancel(): void {
-        bridgeCommand("close");
     }
 </script>
 
-<main class="dialog-page">
-    <section class="dialog-card">
-        <h1>Filtered Deck</h1>
+<main class="fd-page">
+    <div class="fd-form">
+        <Field label="Name">
+            <Text bind:value={name} />
+        </Field>
 
-        <label class="field">
-            <span>Name</span>
-            <input type="text" bind:value={name} />
-        </label>
+        <section class="fd-group">
+            <Field label="Search">
+                <Text bind:value={search} />
+            </Field>
 
-        <label class="field">
-            <span>Search</span>
-            <input type="text" bind:value={search} />
-        </label>
+            <div class="fd-row">
+                <Field label="Limit to">
+                    <Text type="number" bind:value={limit} />
+                </Field>
+                <Field label="Cards selected by">
+                    <Select options={orderOptions} bind:value={order} />
+                </Field>
+            </div>
+        </section>
 
-        <div class="field-grid">
-            <label class="field">
-                <span>Limit</span>
-                <input type="number" min="1" bind:value={limit} />
-            </label>
+        <Checkbox label="Enable second filter" bind:value={enableSecond} />
 
-            <label class="field">
-                <span>Cards selected by</span>
-                <select bind:value={order}>
-                    <option value="oldest">Oldest seen first</option>
-                    <option value="random">Random</option>
-                    <option value="increasing">Increasing intervals</option>
-                    <option value="decreasing">Decreasing intervals</option>
-                    <option value="lapses">Most lapses</option>
-                    <option value="added">Order added</option>
-                    <option value="due">Order due</option>
-                </select>
-            </label>
-        </div>
+        {#if enableSecond}
+            <section class="fd-group">
+                <Field label="Search 2">
+                    <Text bind:value={search2} />
+                </Field>
 
-        <div class="switch-row">
-            <span>Reschedule cards based on my answers</span>
-            <Switch id="fd-reschedule" bind:value={reschedule} />
-        </div>
+                <div class="fd-row">
+                    <Field label="Limit to">
+                        <Text type="number" bind:value={limit2} />
+                    </Field>
+                    <Field label="Cards selected by">
+                        <Select options={orderOptions} bind:value={order2} />
+                    </Field>
+                </div>
+            </section>
+        {/if}
 
-        <footer class="actions">
-            <button type="button" class="pill-btn" on:click={cancel}>Cancel</button>
-            <button type="button" class="pill-btn primary" on:click={build}>Build</button>
-        </footer>
-    </section>
+        <Checkbox
+            label="Reschedule cards based on my answers in this deck"
+            bind:value={reschedule}
+        />
+        <Checkbox
+            label="Create/update this deck even if empty"
+            bind:value={allowEmpty}
+        />
+
+        <Button
+            type="link"
+            onclick={() => bridgeCommand("filteredDeck:excluded")}
+        >
+            Show any excluded cards
+        </Button>
+    </div>
+
+    <footer class="fd-footer">
+        <Button onclick={() => bridgeCommand("help:filtered")}>Help</Button>
+        <div class="spacer"></div>
+        <Button onclick={() => bridgeCommand("close")}>Cancel</Button>
+        <Button type="primary" onclick={build}>Build</Button>
+    </footer>
 </main>
 
-<style lang="scss">
-    .dialog-page {
-        max-width: 540px;
-        margin: 2.5rem auto;
-        padding: 0 1rem;
-    }
-
-    .dialog-card {
-        background: var(--canvas-elevated);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--border-radius-medium, 16px);
-        padding: 1.5rem;
+<style>
+    .fd-page {
+        height: 100%;
+        max-width: 526px;
+        margin: 0 auto;
+        padding: 16px;
+        box-sizing: border-box;
         display: flex;
         flex-direction: column;
-        gap: 1rem;
-        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+        gap: 12px;
     }
 
-    h1 {
-        margin: 0;
-        font-size: 1.25rem;
-        font-weight: 600;
-    }
-
-    .field {
+    .fd-form {
+        flex: 1;
         display: flex;
         flex-direction: column;
-        gap: 0.35rem;
-        font-size: 0.9rem;
-        font-weight: 500;
-
-        input,
-        select {
-            padding: 0.45rem 0.75rem;
-            border-radius: var(--border-radius, 10px);
-            border: 1px solid var(--border-subtle);
-            background: var(--canvas-inset);
-            color: var(--fg);
-        }
+        gap: 10px;
+        overflow: auto;
     }
 
-    .field-grid {
+    .fd-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+        border: var(--wx-border);
+        border-radius: var(--wx-border-radius);
+    }
+
+    .fd-row {
         display: grid;
-        grid-template-columns: 8rem 1fr;
-        gap: 0.75rem;
+        grid-template-columns: 110px 1fr;
+        gap: 10px;
     }
 
-    .switch-row {
+    .fd-footer {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        padding-top: 0.25rem;
+        gap: 8px;
+        padding-top: 8px;
+        border-top: var(--wx-border);
     }
 
-    .actions {
-        display: flex;
-        justify-content: flex-end;
-        gap: 0.5rem;
-    }
-
-    .pill-btn {
-        appearance: none;
-        border: 1px solid var(--border-subtle);
-        background: var(--canvas-inset);
-        color: var(--fg);
-        font-weight: 500;
-        padding: 0.45rem 1.15rem;
-        border-radius: var(--border-radius-large, 9999px);
-        cursor: pointer;
-
-        &.primary {
-            background: var(--button-primary-bg);
-            border-color: transparent;
-            color: #fff;
-        }
+    .spacer {
+        flex: 1;
     }
 </style>

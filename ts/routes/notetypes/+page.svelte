@@ -84,9 +84,15 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         </div>
 
         <div class="side-actions">
+            <Button type="secondary block" onclick={() => bridgeCommand("close")}>
+                Close
+            </Button>
             <Button type="primary block" onclick={() => action("add")}>Add</Button>
             <Button type="secondary block" onclick={() => action("rename")}>
                 Rename
+            </Button>
+            <Button type="danger block" onclick={() => action("delete")}>
+                Delete
             </Button>
             <Button type="secondary block" onclick={() => action("fields")}>
                 Fields
@@ -97,8 +103,8 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
             <Button type="secondary block" onclick={() => action("options")}>
                 Options
             </Button>
-            <Button type="danger block" onclick={() => action("delete")}>
-                Delete
+            <Button type="secondary block" onclick={() => bridgeCommand("help:notetypes")}>
+                Help
             </Button>
         </div>
     </div>
