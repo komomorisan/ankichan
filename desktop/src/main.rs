@@ -227,8 +227,8 @@ fn main() -> Result<()> {
     let event_loop = EventLoop::new();
     let window = WindowBuilder::new()
         .with_title("Anki")
-        .with_inner_size(LogicalSize::new(1100.0, 760.0))
-        .with_min_inner_size(LogicalSize::new(640.0, 480.0))
+        .with_inner_size(LogicalSize::new(667.0, 570.0))
+        .with_min_inner_size(LogicalSize::new(400.0, 200.0))
         .build(&event_loop)?;
 
     let _webview = WebViewBuilder::new().with_url(&url).build(&window)?;
