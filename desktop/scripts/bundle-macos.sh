@@ -12,10 +12,11 @@ BIN_PATH="$ROOT_DIR/target/release/ankichan-desktop"
 SVELTE_DIR="${SVELTE_DIR:-$ROOT_DIR/out/sveltekit}"
 WEB_DIR="$ROOT_DIR/qt/aqt/data/web"
 ADDON_HOST_DIR="$ROOT_DIR/desktop/addon_host"
+ICON_PATH="$ROOT_DIR/qt/installer/app/resources/anki.icns"
 
 if [[ ! -x "$BIN_PATH" ]]; then
     echo "error: release binary not found at $BIN_PATH" >&2
-    echo "run: cargo build --release -p ankichan-desktop" >&2
+    echo "run: cargo build --release -p ankichan-desktop --features native-webview" >&2
     exit 1
 fi
 
@@ -30,13 +31,11 @@ mkdir -p "$MACOS_DIR" "$RESOURCES_DIR/sveltekit" "$RESOURCES_DIR/web" "$RESOURCE
 cp "$BIN_PATH" "$MACOS_DIR/ankichan-desktop"
 chmod +x "$MACOS_DIR/ankichan-desktop"
 
-# Thin launcher so double-clicking the .app opens the UI automatically.
-cat > "$MACOS_DIR/launch" <<'EOF'
-#!/usr/bin/env bash
-DIR="$(cd "$(dirname "$0")" && pwd)"
-exec "$DIR/ankichan-desktop" --open "$@"
-EOF
-chmod +x "$MACOS_DIR/launch"
+if [[ -f "$ICON_PATH" ]]; then
+    cp "$ICON_PATH" "$RESOURCES_DIR/anki.icns"
+else
+    echo "warning: icon not found at $ICON_PATH" >&2
+fi
 
 cp -R "$SVELTE_DIR/." "$RESOURCES_DIR/sveltekit/"
 cp -R "$WEB_DIR/." "$RESOURCES_DIR/web/"
@@ -48,7 +47,9 @@ cat > "$CONTENTS_DIR/Info.plist" <<'EOF'
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key>
-    <string>launch</string>
+    <string>ankichan-desktop</string>
+    <key>CFBundleIconFile</key>
+    <string>anki.icns</string>
     <key>CFBundleIdentifier</key>
     <string>com.ankichan.desktop</string>
     <key>CFBundleName</key>

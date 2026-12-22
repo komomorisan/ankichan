@@ -8,13 +8,18 @@ on:
         default: false
         required: false
         type: boolean
+      build-installer:
+        description: "Also build and upload legacy Qt macOS installer"
+        default: true
+        required: false
+        type: boolean
       build-wheels:
         description: "Also build and upload anki Python wheels"
         default: true
         required: false
         type: boolean
       build-desktop:
-        description: "Also build and upload the lightweight ankichan-desktop macOS bundle"
+        description: "Build and upload native ankichan-desktop macOS app bundle"
         default: true
         required: false
         type: boolean
@@ -46,7 +51,7 @@ jobs:
         uses: ./.github/actions/setup-anki
 
       - name: Set up Apple code signing
-        if: inputs.sign == true
+        if: inputs.sign == true && inputs['build-installer'] == true
         run: .github/scripts/setup_apple_signing.sh
         env:
           APPLE_CERTIFICATE_P12: ${{ secrets.APPLE_CERTIFICATE_P12 }}
@@ -58,24 +63,26 @@ jobs:
           APPLE_NOTARY_ISSUER_ID: ${{ secrets.APPLE_NOTARY_ISSUER_ID }}
 
       - name: Build installer
+        if: inputs['build-installer'] == true
         run: ./tools/build-installer
         env:
           SIGN_IDENTITY: ${{ inputs.sign == true && secrets.APPLE_SIGNING_IDENTITY || '' }}
 
       - name: Clean up signing credentials
-        if: always() && inputs.sign == true
+        if: always() && inputs.sign == true && inputs['build-installer'] == true
         run: |
           KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
           security delete-keychain "$KEYCHAIN_PATH" 2>/dev/null || true
           rm -f "$RUNNER_TEMP/certificate.p12" "$RUNNER_TEMP/AuthKey.p8"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
-        if: always()
+        if: always() && inputs['build-installer'] == true
         with:
           name: logs-installer-macos
           path: out/installer/logs/
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
+        if: inputs['build-installer'] == true
         with:
           name: installer-macos
           path: out/installer/dist/
@@ -90,10 +97,17 @@ jobs:
           name: wheels-macos
           path: out/wheels/anki-*.whl
 
+      - name: Ensure SvelteKit frontend is built
+        if: inputs['build-desktop'] == true
+        run: |
+          if [ ! -f out/sveltekit/index.html ]; then
+            ./ninja out/sveltekit.marker
+          fi
+
       - name: Build ankichan-desktop macOS bundle
         if: inputs['build-desktop'] == true
         run: |
-          cargo build --release -p ankichan-desktop
+          cargo build --release -p ankichan-desktop --features native-webview
           chmod +x desktop/scripts/bundle-macos.sh
           ./desktop/scripts/bundle-macos.sh
 
