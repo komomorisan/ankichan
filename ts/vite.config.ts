@@ -27,8 +27,20 @@ const configure = (proxy: any, _options: any) => {
     });
 };
 
+const svarFullscreenWorkaround = {
+    name: "svar-fullscreen-svelte5-workaround",
+    enforce: "pre" as const,
+    transform(code: string, id: string) {
+        if (id.includes("@svar-ui/svelte-core/dist/components/Fullscreen.svelte")) {
+            return code.replace("$hotkeys.configure", "globalThis.$hotkeys?.configure");
+        }
+        return null;
+    },
+};
+
 const viteConfig = defineViteConfig({
     plugins: [
+        svarFullscreenWorkaround,
         sveltekit({
             // preprocess() slows things down by about 10%, but allows us to use :global { ... }
             preprocess: [vitePreprocess(), preprocess()],

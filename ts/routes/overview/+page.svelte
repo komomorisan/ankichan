@@ -153,19 +153,22 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
         gap: 16px;
-        padding: 24px;
+        padding: 30px 15px 15px;
     }
 
     .overview-row {
+        width: 400px;
+        max-width: 100%;
         display: flex;
         align-items: center;
-        gap: 32px;
+        justify-content: space-around;
+        gap: 16px;
     }
 
     .counts-table td {
-        padding: 4px 12px;
+        padding: 4px 10px;
     }
 
     .deck-desc {

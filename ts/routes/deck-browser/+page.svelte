@@ -183,17 +183,18 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         min-height: 0;
         display: flex;
         flex-direction: column;
-        gap: 12px;
-        padding: 16px;
+        align-items: center;
+        padding: 30px 15px 15px;
     }
 
     .grid-host {
-        flex: 1;
-        min-height: 200px;
+        width: 100%;
+        max-width: 560px;
+        height: 320px;
     }
 
     .studied-today {
-        margin: 0;
+        margin: 30px 0;
         text-align: center;
         color: var(--wx-color-font-alt);
         font-size: var(--wx-font-size-sm);

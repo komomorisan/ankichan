@@ -133,16 +133,16 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
     .search-row {
         display: flex;
         align-items: center;
-        gap: 8px;
-        padding: 8px 12px;
+        gap: 12px;
+        padding: 6px 6px 0 0;
     }
 
     .browser-split {
         flex: 1;
         min-height: 0;
         display: flex;
-        gap: 8px;
-        padding: 0 12px 12px;
+        gap: 12px;
+        padding: 12px 6px 12px 0;
     }
 
     .sidebar {
