@@ -8,6 +8,10 @@ publish = false
 rust-version.workspace = true
 description = "Rust + WebView (Tauri-compatible) desktop shell for Anki with Python/PyQt add-on compatibility host"
 
+[features]
+default = []
+native-webview = ["dep:tao", "dep:wry"]
+
 [dependencies]
 anki = { workspace = true, features = ["rustls"] }
 anki_proto.workspace = true
@@ -22,11 +26,13 @@ rand.workspace = true
 regex.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+tao = { version = "0.35", optional = true }
 tokio = { workspace = true, features = ["process", "io-util"] }
 tokio-util.workspace = true
 tower-http.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
+wry = { version = "0.56", optional = true }
 
 [dev-dependencies]
 reqwest = { workspace = true, features = ["json"] }
