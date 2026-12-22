@@ -3,7 +3,9 @@ Copyright: Anki Software, LLC and contributors
 License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 -->
 <script lang="ts">
+    import { getNotetypeNamesAndCounts, removeNotetype } from "@generated/backend";
     import { bridgeCommand } from "@tslib/bridgecommand";
+    import { onMount } from "svelte";
 
     import SearchInput from "#lib/components/SearchInput.svelte";
 
@@ -15,9 +17,44 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         n.name.toLowerCase().includes(query.trim().toLowerCase()),
     );
 
-    function action(cmd: string): void {
+    async function loadNotetypes(): Promise<void> {
+        try {
+            const resp = await getNotetypeNamesAndCounts({});
+            notetypes = resp.entries.map((e) => ({
+                id: e.id.toString(),
+                name: e.name,
+                notes: e.useCount,
+            }));
+            if (!selectedId && notetypes.length > 0) {
+                selectedId = notetypes[0].id;
+            }
+        } catch {
+            // Leave existing list untouched if backend is unavailable.
+        }
+    }
+
+    async function action(cmd: string): Promise<void> {
+        if (cmd === "fields") {
+            window.location.href = "/fields";
+            return;
+        }
+        if (cmd === "cards") {
+            window.location.href = "/card-templates";
+            return;
+        }
+        if (cmd === "delete" && selectedId) {
+            if (!window.confirm("Delete the selected note type?")) return;
+            await removeNotetype({ ntid: BigInt(selectedId) });
+            selectedId = "";
+            await loadNotetypes();
+            return;
+        }
         bridgeCommand(`notetypes:${cmd}:${selectedId}`);
     }
+
+    onMount(() => {
+        loadNotetypes();
+    });
 </script>
 
 <main class="dialog-page">

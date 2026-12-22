@@ -3,7 +3,8 @@ Copyright: Anki Software, LLC and contributors
 License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 -->
 <script lang="ts">
-    import { bridgeCommand } from "@tslib/bridgecommand";
+    import { browserRowForId, searchCards } from "@generated/backend";
+    import { onMount } from "svelte";
 
     import SearchInput from "#lib/components/SearchInput.svelte";
     import SplitPane from "#lib/components/SplitPane.svelte";
@@ -19,7 +20,7 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         cardType: string;
     }
 
-    let query = "";
+    let query = "deck:current";
     let selectedScope = "deck:current";
     let selectedRowId: string | null = null;
     export let rows: BrowserCardRow[] = [];
@@ -33,8 +34,27 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         { id: "flag:1", label: "Red Flag", depth: 0 },
     ];
 
-    function runSearch(): void {
-        bridgeCommand(`browser:search:${query}`);
+    async function runSearch(): Promise<void> {
+        try {
+            const resp = await searchCards({ search: query.trim() });
+            const ids = resp.ids.slice(0, 100);
+            rows = await Promise.all(
+                ids.map(async (rawId) => {
+                    const row = await browserRowForId({ val: rawId });
+                    const cells = row.cells.map((c) => c.text);
+                    return {
+                        id: rawId.toString(),
+                        sortField: cells[0] ?? "",
+                        deck: cells[1] ?? "",
+                        due: cells[2] ?? "",
+                        notetype: cells[3] ?? "",
+                        cardType: cells[4] ?? "",
+                    };
+                }),
+            );
+        } catch {
+            rows = [];
+        }
     }
 
     function selectScope(scope: string): void {
@@ -43,13 +63,15 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         runSearch();
     }
 
-    function openPreview(): void {
-        bridgeCommand("browser:preview");
+    function openSelectedCard(): void {
+        if (selectedRowId) {
+            window.location.href = `/card-info/${selectedRowId}`;
+        }
     }
 
-    function openInfo(): void {
-        bridgeCommand("browser:info");
-    }
+    onMount(() => {
+        runSearch();
+    });
 </script>
 
 <div class="browser-shell">
@@ -63,8 +85,10 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
             shortcutHint="/"
             on:submit={runSearch}
         />
-        <button type="button" class="pill-btn" on:click={openInfo}>Info</button>
-        <button type="button" class="pill-btn primary" on:click={openPreview}>Preview</button>
+        <button type="button" class="pill-btn" on:click={openSelectedCard}>Info</button>
+        <button type="button" class="pill-btn primary" on:click={openSelectedCard}>
+            Preview
+        </button>
     </div>
 
     <div class="browser-body">
