@@ -79,7 +79,7 @@
     li.active > button {
         color: var(--fg);
         border-bottom: 4px solid var(--border-focus);
-        border-radius: 0;
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
     }
     button:hover {
         color: var(--fg);
