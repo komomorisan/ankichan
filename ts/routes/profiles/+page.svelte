@@ -3,151 +3,129 @@ Copyright: Anki Software, LLC and contributors
 License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 -->
 <script lang="ts">
+    import { Button } from "@svar-ui/svelte-core";
+    import { Grid } from "@svar-ui/svelte-grid";
+    import type { IColumn } from "@svar-ui/svelte-grid";
     import { bridgeCommand } from "@tslib/bridgecommand";
 
     export let profiles: string[] = ["User 1"];
     let selected = profiles[0] ?? "";
+
+    const columns: IColumn[] = [
+        { id: "name", header: "Profiles", flexgrow: 1 },
+    ];
+
+    $: rows = profiles.map((name) => ({ id: name, name }));
 
     function openProfile(name = selected): void {
         if (name) {
             bridgeCommand(`profile:open:${name}`);
         }
     }
-
-    function addProfile(): void {
-        bridgeCommand("profile:add");
-    }
-
-    function renameProfile(): void {
-        if (selected) {
-            bridgeCommand(`profile:rename:${selected}`);
-        }
-    }
-
-    function deleteProfile(): void {
-        if (selected) {
-            bridgeCommand(`profile:delete:${selected}`);
-        }
-    }
 </script>
 
 <main class="profiles-page">
-    <section class="profiles-card">
-        <h1 class="title">Profiles</h1>
-
-        <ul class="profile-list" role="listbox">
-            {#each profiles as name (name)}
-                <li>
-                    <button
-                        type="button"
-                        class="profile-row"
-                        class:selected={selected === name}
-                        on:click={() => (selected = name)}
-                        on:dblclick={() => openProfile(name)}
-                    >
-                        {name}
-                    </button>
-                </li>
-            {/each}
-        </ul>
-
-        <div class="actions">
-            <button type="button" class="pill-btn primary" on:click={() => openProfile()}>
-                Open
-            </button>
-            <button type="button" class="pill-btn" on:click={addProfile}>Add</button>
-            <button type="button" class="pill-btn" on:click={renameProfile}>Rename</button>
-            <button type="button" class="pill-btn danger" on:click={deleteProfile}>Delete</button>
+    <div class="profiles-layout">
+        <div class="grid-host">
+            <Grid
+                data={rows}
+                {columns}
+                onselectrow={(ev: { id?: string | number }) => {
+                    if (ev.id !== undefined) selected = String(ev.id);
+                }}
+            />
         </div>
-    </section>
+
+        <aside class="side-actions">
+            <div class="action-group">
+                <Button
+                    type="primary block"
+                    disabled={!selected}
+                    onclick={() => openProfile()}
+                >
+                    Open
+                </Button>
+                <Button
+                    type="secondary block"
+                    onclick={() => bridgeCommand("profile:add")}
+                >
+                    Add
+                </Button>
+                <Button
+                    type="secondary block"
+                    disabled={!selected}
+                    onclick={() =>
+                        selected && bridgeCommand(`profile:rename:${selected}`)}
+                >
+                    Rename
+                </Button>
+                <Button
+                    type="danger block"
+                    disabled={!selected}
+                    onclick={() =>
+                        selected && bridgeCommand(`profile:delete:${selected}`)}
+                >
+                    Delete
+                </Button>
+                <Button
+                    type="secondary block"
+                    onclick={() => bridgeCommand("quit")}
+                >
+                    Quit
+                </Button>
+            </div>
+
+            <div class="action-group">
+                <Button
+                    type="secondary block"
+                    onclick={() => bridgeCommand("profile:backup")}
+                >
+                    Open Backup…
+                </Button>
+                <Button
+                    type="secondary block"
+                    onclick={() => bridgeCommand("profile:downgrade")}
+                >
+                    Downgrade &amp; Quit
+                </Button>
+            </div>
+        </aside>
+    </div>
 </main>
 
-<style lang="scss">
+<style>
     .profiles-page {
+        height: 100%;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    .profiles-layout {
+        height: 100%;
         max-width: 480px;
-        margin: 3rem auto;
-        padding: 0 1rem;
+        margin: 0 auto;
+        display: flex;
+        gap: 12px;
     }
 
-    .profiles-card {
-        background: var(--canvas-elevated);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--border-radius-medium, 16px);
-        padding: 1.5rem;
-        box-shadow:
-            0 1px 3px rgba(0, 0, 0, 0.05),
-            0 8px 28px rgba(0, 0, 0, 0.07);
+    .grid-host {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    .side-actions {
+        width: 160px;
+        flex-shrink: 0;
         display: flex;
         flex-direction: column;
-        gap: 1rem;
+        justify-content: space-between;
+        gap: 16px;
     }
 
-    .title {
-        margin: 0;
-        font-size: 1.25rem;
-        font-weight: 600;
-    }
-
-    .profile-list {
-        list-style: none;
-        margin: 0;
-        padding: 0.35rem;
-        background: var(--canvas-inset);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--border-radius, 10px);
+    .action-group {
         display: flex;
         flex-direction: column;
-        gap: 2px;
-    }
-
-    .profile-row {
-        width: 100%;
-        border: none;
-        background: transparent;
-        color: var(--fg);
-        text-align: start;
-        padding: 0.55rem 0.85rem;
-        border-radius: 8px;
-        cursor: pointer;
-        font-weight: 500;
-        transition: background-color var(--transition, 180ms) ease;
-
-        &:hover {
-            background: var(--border-subtle);
-        }
-
-        &.selected {
-            background: var(--highlight-bg);
-            color: var(--highlight-fg);
-        }
-    }
-
-    .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        justify-content: flex-end;
-    }
-
-    .pill-btn {
-        appearance: none;
-        border: 1px solid var(--border-subtle);
-        background: var(--canvas-inset);
-        color: var(--fg);
-        font-weight: 500;
-        font-size: 0.875rem;
-        padding: 0.45rem 1.05rem;
-        border-radius: var(--border-radius-large, 9999px);
-        cursor: pointer;
-
-        &.primary {
-            background: var(--button-primary-bg);
-            border-color: transparent;
-            color: #fff;
-        }
-
-        &.danger {
-            color: #c62828;
-        }
+        gap: 6px;
     }
 </style>
