@@ -563,7 +563,7 @@ async fn handle_favicon(State(state): State<AppState>) -> Response<Body> {
 }
 
 async fn handle_root(State(state): State<AppState>) -> Response<Body> {
-    serve_sveltekit_index(&state, "graphs").await
+    serve_sveltekit_index(&state, "deck-browser").await
 }
 
 async fn handle_catch_all(
