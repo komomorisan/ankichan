@@ -69,6 +69,7 @@ fn render_backend_services(backend_services: &[BackendService], buf: &mut String
         "crate::backend::Backend",
         buf,
     );
+    render_backend_named_lookup(backend_services, buf);
 
     Ok(())
 }
@@ -162,6 +163,56 @@ fn render_top_level_run_method<'a>(
             })
     } }"#,
     );
+}
+
+fn render_backend_named_lookup(backend_services: &[BackendService], buf: &mut String) {
+    let mut seen = std::collections::HashSet::new();
+    writeln!(
+        buf,
+        r#"impl crate::backend::Backend {{
+    /// Look up a protobuf `(service_index, method_index)` pair by snake_case
+    /// or camelCase RPC name.
+    pub fn lookup_service_method(name: &str) -> Option<(u32, u32)> {{
+        match name {{"#
+    )
+    .unwrap();
+    for service in backend_services {
+        for method in service
+            .trait_methods
+            .iter()
+            .chain(service.delegating_methods.iter())
+        {
+            let snake = &method.name;
+            let camel = method.name.to_camel_case();
+            let s_idx = service.index;
+            let m_idx = method.index;
+            if seen.insert(snake.clone()) {
+                writeln!(buf, "            \"{snake}\" => Some(({s_idx}, {m_idx})),").unwrap();
+            }
+            if camel != *snake && seen.insert(camel.clone()) {
+                writeln!(buf, "            \"{camel}\" => Some(({s_idx}, {m_idx})),").unwrap();
+            }
+        }
+    }
+    writeln!(
+        buf,
+        r#"            _ => None,
+        }}
+    }}
+
+    /// Invoke a backend RPC by snake_case or camelCase method name.
+    /// Returns `None` if no matching RPC exists.
+    pub fn run_service_method_by_name(
+        &self,
+        name: &str,
+        input: &[u8],
+    ) -> Option<Result<Vec<u8>, Vec<u8>>> {{
+        let (service, method) = Self::lookup_service_method(name)?;
+        Some(self.run_service_method(service, method, input))
+    }}
+}}"#
+    )
+    .unwrap();
 }
 
 fn render_individual_service_run_method_for_collection(
