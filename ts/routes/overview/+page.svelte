@@ -3,7 +3,15 @@ Copyright: Anki Software, LLC and contributors
 License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 -->
 <script lang="ts">
-    import { bridgeCommand } from "@tslib/bridgecommand";
+    import type { DeckTreeNode } from "@generated/anki/decks_pb";
+    import {
+        congratsInfo,
+        deckTree,
+        emptyFilteredDeck,
+        getCurrentDeck,
+        rebuildFilteredDeck,
+    } from "@generated/backend";
+    import { onMount } from "svelte";
 
     import TopToolbar from "#lib/components/TopToolbar.svelte";
 
@@ -14,25 +22,81 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
     export let reviewCount = 0;
     export let isFiltered = false;
 
+    let deckId: bigint | null = null;
+    let errorMessage = "";
+
+    function findNode(node: DeckTreeNode, targetId: bigint): DeckTreeNode | null {
+        if (node.deckId === targetId) return node;
+        for (const child of node.children) {
+            const found = findNode(child, targetId);
+            if (found) return found;
+        }
+        return null;
+    }
+
+    async function loadOverview(): Promise<void> {
+        errorMessage = "";
+        try {
+            const now = BigInt(Math.floor(Date.now() / 1000));
+            const [deck, tree, info] = await Promise.all([
+                getCurrentDeck({}),
+                deckTree({ now }),
+                congratsInfo({}, { alertOnError: false }).catch(() => null),
+            ]);
+            deckId = deck.id;
+            deckName = deck.name || deckName;
+            isFiltered = deck.kind.case === "filtered";
+            const node = findNode(tree, deck.id);
+            if (node) {
+                newCount = node.newCount;
+                learnCount = node.learnCount;
+                reviewCount = node.reviewCount;
+                isFiltered = isFiltered || node.filtered;
+            }
+            const normalDesc =
+                deck.kind.case === "normal" ? deck.kind.value.description : "";
+            description = normalDesc || info?.deckDescription || "";
+        } catch (err) {
+            errorMessage = err instanceof Error ? err.message : String(err);
+        }
+    }
+
     function studyNow(): void {
-        bridgeCommand("study");
+        window.location.href = "/reviewer";
     }
 
     function openOptions(): void {
-        bridgeCommand("opts");
+        window.location.href =
+            deckId !== null ? `/deck-options/${deckId}` : "/deck-options";
     }
 
     function openCustomStudy(): void {
-        bridgeCommand("custom");
+        window.location.href = "/custom-study";
     }
 
-    function rebuildDeck(): void {
-        bridgeCommand("refresh");
+    async function rebuildDeck(): Promise<void> {
+        if (deckId === null) return;
+        try {
+            await rebuildFilteredDeck({ did: deckId });
+            await loadOverview();
+        } catch (err) {
+            errorMessage = err instanceof Error ? err.message : String(err);
+        }
     }
 
-    function emptyDeck(): void {
-        bridgeCommand("empty");
+    async function emptyDeck(): Promise<void> {
+        if (deckId === null) return;
+        try {
+            await emptyFilteredDeck({ did: deckId });
+            await loadOverview();
+        } catch (err) {
+            errorMessage = err instanceof Error ? err.message : String(err);
+        }
     }
+
+    onMount(() => {
+        loadOverview();
+    });
 </script>
 
 <TopToolbar active="decks" />
@@ -76,6 +140,10 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
             <div class="description-box">
                 {description}
             </div>
+        {/if}
+
+        {#if errorMessage}
+            <p class="description-box" role="alert">{errorMessage}</p>
         {/if}
     </section>
 </main>

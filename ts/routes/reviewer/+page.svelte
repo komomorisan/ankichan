@@ -3,29 +3,135 @@ Copyright: Anki Software, LLC and contributors
 License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 -->
 <script lang="ts">
+    import type { RenderedTemplateNode } from "@generated/anki/card_rendering_pb";
+    import type { QueuedCards_QueuedCard } from "@generated/anki/scheduler_pb";
+    import { CardAnswer_Rating } from "@generated/anki/scheduler_pb";
+    import {
+        answerCard,
+        describeNextStates,
+        getQueuedCards,
+        renderExistingCard,
+    } from "@generated/backend";
     import { bridgeCommand } from "@tslib/bridgecommand";
+    import { onMount } from "svelte";
 
     import AnswerBar, { type AnswerButtonItem } from "#lib/components/AnswerBar.svelte";
     import TopToolbar from "#lib/components/TopToolbar.svelte";
 
+    const BUTTON_DEFS: Array<{ label: string; tone: AnswerButtonItem["tone"] }> = [
+        { label: "Again", tone: "again" },
+        { label: "Hard", tone: "hard" },
+        { label: "Good", tone: "good" },
+        { label: "Easy", tone: "easy" },
+    ];
+
+    function buildButtons(labels: string[] = []): AnswerButtonItem[] {
+        return BUTTON_DEFS.map((def, i) => ({
+            ease: i + 1,
+            label: def.label,
+            interval: labels[i] ?? "",
+            tone: def.tone,
+        }));
+    }
+
+    function nodesToHtml(nodes: RenderedTemplateNode[]): string {
+        return nodes
+            .map((node) => {
+                if (node.value.case === "text") return node.value.value;
+                if (node.value.case === "replacement") {
+                    return node.value.value.currentText;
+                }
+                return "";
+            })
+            .join("");
+    }
+
     export let showAnswer = false;
     export let questionHtml = "";
     export let answerHtml = "";
-    export let buttons: AnswerButtonItem[] = [
-        { ease: 1, label: "Again", interval: "<1m", tone: "again" },
-        { ease: 2, label: "Hard", interval: "6m", tone: "hard" },
-        { ease: 3, label: "Good", interval: "10m", tone: "good" },
-        { ease: 4, label: "Easy", interval: "4d", tone: "easy" },
-    ];
+    export let buttons: AnswerButtonItem[] = buildButtons();
     export let counts = { new: 0, learn: 0, review: 0 };
 
-    function onShowAnswer(): void {
-        showAnswer = true;
-        bridgeCommand("ans");
+    let currentCard: QueuedCards_QueuedCard | null = null;
+    let shownAtMillis = Date.now();
+    let busy = false;
+
+    async function loadNextCard(): Promise<void> {
+        busy = true;
+        showAnswer = false;
+        try {
+            const queued = await getQueuedCards({
+                fetchLimit: 1,
+                intradayLearningOnly: false,
+            });
+            counts = {
+                new: queued.newCount,
+                learn: queued.learningCount,
+                review: queued.reviewCount,
+            };
+            const first = queued.cards[0];
+            if (!first?.card) {
+                currentCard = null;
+                questionHtml =
+                    "<p class='placeholder'>Congratulations! You have finished this deck for now.</p>";
+                answerHtml = "";
+                return;
+            }
+            currentCard = first;
+            const [rendered, labels] = await Promise.all([
+                renderExistingCard({
+                    cardId: first.card.id,
+                    browser: false,
+                    partialRender: false,
+                }),
+                first.states
+                    ? describeNextStates(first.states, { alertOnError: false }).catch(
+                          () => null,
+                      )
+                    : Promise.resolve(null),
+            ]);
+            questionHtml = nodesToHtml(rendered.questionNodes);
+            answerHtml = nodesToHtml(rendered.answerNodes);
+            buttons = buildButtons(labels?.vals);
+            shownAtMillis = Date.now();
+        } catch (err) {
+            const msg = err instanceof Error ? err.message : String(err);
+            questionHtml = `<p class='placeholder'>${msg}</p>`;
+        } finally {
+            busy = false;
+        }
     }
 
-    function onAnswer(event: CustomEvent<number>): void {
-        bridgeCommand(`ease${event.detail}`);
+    function onShowAnswer(): void {
+        if (!currentCard) return;
+        showAnswer = true;
+    }
+
+    async function onAnswer(event: CustomEvent<number>): Promise<void> {
+        const card = currentCard?.card;
+        const states = currentCard?.states;
+        if (busy || !card || !states) return;
+        const rating = (event.detail - 1) as CardAnswer_Rating;
+        const nextStates = [states.again, states.hard, states.good, states.easy];
+        const newState = nextStates[rating] ?? states.good;
+        const nowMillis = Date.now();
+        const elapsed = Math.max(0, Math.min(60000, nowMillis - shownAtMillis));
+        busy = true;
+        try {
+            await answerCard({
+                cardId: card.id,
+                currentState: states.current,
+                newState,
+                rating,
+                answeredAtMillis: BigInt(nowMillis),
+                millisecondsTaken: elapsed,
+            });
+            await loadNextCard();
+        } catch (err) {
+            const msg = err instanceof Error ? err.message : String(err);
+            answerHtml = `<p class='placeholder'>${msg}</p>`;
+            busy = false;
+        }
     }
 
     function onEdit(): void {
@@ -35,6 +141,10 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
     function onMore(): void {
         bridgeCommand("more");
     }
+
+    onMount(() => {
+        loadNextCard();
+    });
 </script>
 
 <div class="reviewer-shell">
