@@ -1397,6 +1397,127 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@svar-ui/core-locales@npm:2.6.3":
+  version: 2.6.3
+  resolution: "@svar-ui/core-locales@npm:2.6.3"
+  checksum: 10c0/8615755d157c7b8004f3be8dfb5dbbada479f070e5a2ba340b34a8cbc2ff61ba4ff67e0e002a2a0d0b538a0a73f090b21a725be6368a661deed33da21ece7879
+  languageName: node
+  linkType: hard
+
+"@svar-ui/grid-data-provider@npm:2.7.7":
+  version: 2.7.7
+  resolution: "@svar-ui/grid-data-provider@npm:2.7.7"
+  dependencies:
+    "@svar-ui/lib-data-provider": "npm:1.7.4"
+  checksum: 10c0/228797e3ece306f18abd77fc87e06ef33ec970ce278d2543629bc4537da4bfb6af3bedb0f400f1db0d0c158af92810968f2a6fd25ebae5d8f7982b47707c8281
+  languageName: node
+  linkType: hard
+
+"@svar-ui/grid-locales@npm:2.7.7":
+  version: 2.7.7
+  resolution: "@svar-ui/grid-locales@npm:2.7.7"
+  checksum: 10c0/3f76e10940aa77b75456922fdb0d232a335adf795ab519b74d385f172af395cf53535558b35ec28d1f6a2d06c5267b6a645f24190d91b25ea9a840ae0e6b3d79
+  languageName: node
+  linkType: hard
+
+"@svar-ui/grid-store@npm:2.7.7":
+  version: 2.7.7
+  resolution: "@svar-ui/grid-store@npm:2.7.7"
+  dependencies:
+    "@svar-ui/lib-dom": "npm:0.14.2"
+    "@svar-ui/lib-state": "npm:1.10.1"
+  checksum: 10c0/1bef978e480934a8d348724200d51eebbaea7b1b6bcc1e2405b5bb7721db6b715403453ba31652ba0c0057c5c38b22614ea02c9fc16c9298894ca6002333405c
+  languageName: node
+  linkType: hard
+
+"@svar-ui/lib-data-provider@npm:1.7.4":
+  version: 1.7.4
+  resolution: "@svar-ui/lib-data-provider@npm:1.7.4"
+  dependencies:
+    "@svar-ui/lib-state": "npm:1.10.1"
+  checksum: 10c0/de809bcd7995e42797ceee9fcab612118b0d7e86ad17db90136ed67f9bd961f8227264af846f9324f13c799eb7b126f473e7855fc36aab1c71293622c136eee0
+  languageName: node
+  linkType: hard
+
+"@svar-ui/lib-dom@npm:0.14.2":
+  version: 0.14.2
+  resolution: "@svar-ui/lib-dom@npm:0.14.2"
+  checksum: 10c0/940415977dd71aaf039d4ad9d8d9c24dc37d98a8a32b3d68958ef8c24f65f00f98323d5158ecffe99351b657b2baa2ed9cbaccc4fa4ceb39906837ea0ea5fe29
+  languageName: node
+  linkType: hard
+
+"@svar-ui/lib-state@npm:1.10.1, @svar-ui/lib-state@npm:^1.10.1":
+  version: 1.10.1
+  resolution: "@svar-ui/lib-state@npm:1.10.1"
+  checksum: 10c0/57ce281b08a19fdbabdfc2fcfcda2cf896c52b365c16e09382a2a8ecdb51aa6b41125e84847a8de532176444849d5f825166cdddaa36bb2e2274bfdb9340ee3b
+  languageName: node
+  linkType: hard
+
+"@svar-ui/lib-svelte@npm:0.5.3":
+  version: 0.5.3
+  resolution: "@svar-ui/lib-svelte@npm:0.5.3"
+  dependencies:
+    "@svar-ui/lib-state": "npm:^1.10.1"
+  checksum: 10c0/d29fe9b94962dcff040ddbf1f5095dcf6cee80044e23c22e6da1ed2d3d51e986716702565ecc604f2abe2ad8a48ea255a54a45ef6e04f5b62b59bbea2c3c87e6
+  languageName: node
+  linkType: hard
+
+"@svar-ui/svelte-core@npm:2.6.3, @svar-ui/svelte-core@npm:^2.6.0":
+  version: 2.6.3
+  resolution: "@svar-ui/svelte-core@npm:2.6.3"
+  dependencies:
+    "@svar-ui/core-locales": "npm:2.6.3"
+    "@svar-ui/lib-dom": "npm:0.14.2"
+    "@svar-ui/lib-svelte": "npm:0.5.3"
+  peerDependencies:
+    svelte: ^5.0.0
+  checksum: 10c0/f13a08e72d141a4dd87746fd8ce4ba34388000e8349cfb220116553c59404877baf5df305fe849d41c8cc01329840e12f462a8bb8ee9a4c3f973e4b8c6fbca26
+  languageName: node
+  linkType: hard
+
+"@svar-ui/svelte-grid@npm:^2.6.0":
+  version: 2.7.7
+  resolution: "@svar-ui/svelte-grid@npm:2.7.7"
+  dependencies:
+    "@svar-ui/grid-data-provider": "npm:2.7.7"
+    "@svar-ui/grid-locales": "npm:2.7.7"
+    "@svar-ui/grid-store": "npm:2.7.7"
+    "@svar-ui/lib-dom": "npm:0.14.2"
+    "@svar-ui/lib-state": "npm:1.10.1"
+    "@svar-ui/lib-svelte": "npm:0.5.3"
+    "@svar-ui/svelte-core": "npm:2.6.3"
+    "@svar-ui/svelte-menu": "npm:2.6.3"
+    "@svar-ui/svelte-toolbar": "npm:2.6.3"
+  peerDependencies:
+    svelte: ^5.0.0
+  checksum: 10c0/c1d665ed2319d83bccac6f2b439582e682f9ea3aa575d1ab276617cdace3751c06eda0e871866f4aefb8f8b83e5a0cd85a2d1103ec870e96f2a1e1b08d3d92f2
+  languageName: node
+  linkType: hard
+
+"@svar-ui/svelte-menu@npm:2.6.3, @svar-ui/svelte-menu@npm:^2.6.0":
+  version: 2.6.3
+  resolution: "@svar-ui/svelte-menu@npm:2.6.3"
+  dependencies:
+    "@svar-ui/lib-dom": "npm:0.14.2"
+    "@svar-ui/svelte-core": "npm:2.6.3"
+  peerDependencies:
+    svelte: ^5.0.0
+  checksum: 10c0/860010505c9f319b78f631e72ee1dccb1324b1443e35b2e506ee2be032f2422dd8fb2b58e49e3d82042c75a78eed2435790afdf441f632cff2a11bfb2a04a278
+  languageName: node
+  linkType: hard
+
+"@svar-ui/svelte-toolbar@npm:2.6.3, @svar-ui/svelte-toolbar@npm:^2.6.0":
+  version: 2.6.3
+  resolution: "@svar-ui/svelte-toolbar@npm:2.6.3"
+  dependencies:
+    "@svar-ui/lib-dom": "npm:0.14.2"
+    "@svar-ui/svelte-core": "npm:2.6.3"
+  peerDependencies:
+    svelte: ^5.0.0
+  checksum: 10c0/a9ae111f9ac8c91230c37a8e0bbec0013869c968b44b3608d336d8558bd0c2041536513b4e7d2dc24cafd611bc4baa14c9cda4605872f219a53276acfbc989a4
+  languageName: node
+  linkType: hard
+
 "@sveltejs/acorn-typescript@npm:^1.0.13":
   version: 1.0.13
   resolution: "@sveltejs/acorn-typescript@npm:1.0.13"
@@ -2271,6 +2392,10 @@ __metadata:
     "@poppanator/sveltekit-svg": "npm:^5.0.0"
     "@popperjs/core": "npm:^2.11.8"
     "@sqltools/formatter": "npm:^1.2.2"
+    "@svar-ui/svelte-core": "npm:^2.6.0"
+    "@svar-ui/svelte-grid": "npm:^2.6.0"
+    "@svar-ui/svelte-menu": "npm:^2.6.0"
+    "@svar-ui/svelte-toolbar": "npm:^2.6.0"
     "@sveltejs/adapter-static": "npm:^4.0.0"
     "@sveltejs/kit": "npm:^3.1.1"
     "@sveltejs/vite-plugin-svelte": "npm:^7.0.0"
