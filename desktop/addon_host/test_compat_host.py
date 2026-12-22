@@ -213,6 +213,93 @@ class CompatHostTests(unittest.TestCase):
             (True, {"echo": "myaddon:ping"}),
         )
 
+    def test_qtableview_and_qtreeview_serialization(self) -> None:
+        from aqt.qt import QStandardItem, QStandardItemModel, QTableView, QTreeView, qconnect
+
+        table_model = QStandardItemModel()
+        table_model.setHorizontalHeaderLabels(["Front", "Back"])
+        table_model.appendRow([QStandardItem("Hello"), QStandardItem("Szia")])
+        table_model.appendRow([QStandardItem("Thanks"), QStandardItem("Köszönöm")])
+        table = QTableView()
+        table.setModel(table_model)
+
+        clicked_rows: list[int] = []
+        qconnect(table.clicked, lambda idx: clicked_rows.append(idx.row()))
+        table.handle_event("select", {"row": 1, "column": 0})
+
+        props = table._serialize_props()
+        self.assertEqual(props["component"], "table")
+        self.assertEqual(props["headers"], ["Front", "Back"])
+        self.assertEqual(props["rows"], [["Hello", "Szia"], ["Thanks", "Köszönöm"]])
+        self.assertEqual(clicked_rows, [1])
+
+        tree_model = QStandardItemModel()
+        parent = QStandardItem("Languages")
+        parent.appendRow(QStandardItem("Hungarian"))
+        tree_model.appendRow(parent)
+        tree = QTreeView()
+        tree.setModel(tree_model)
+        tree_props = tree._serialize_props()
+        self.assertEqual(tree_props["component"], "tree")
+        self.assertEqual(tree_props["nodes"][0]["text"], "Languages")
+        self.assertEqual(tree_props["nodes"][0]["children"][0]["text"], "Hungarian")
+
+    def test_custom_paintevent_records_json_commands(self) -> None:
+        from aqt.qt import QColor, QPainter, QPen, QWidget, render_paint_commands
+
+        class CustomBadgeWidget(QWidget):
+            def paintEvent(self, event) -> None:
+                p = QPainter(self)
+                p.fillRect(0, 0, 120, 40, QColor("#2563eb"))
+                p.setPen(QPen("#ffffff", 2))
+                p.drawRoundedRect(2, 2, 116, 36, 12)
+                p.drawText(16, 24, "XP +10")
+                p.end()
+
+        w = CustomBadgeWidget()
+        w.resize(120, 40)
+        cmds = render_paint_commands(w)
+        ops = [c["op"] for c in cmds]
+        self.assertEqual(ops, ["fillRect", "setPen", "drawRoundedRect", "drawText"])
+        self.assertEqual(cmds[-1]["text"], "XP +10")
+
+    def test_deep_monkeypatch_on_aqt_reviewer(self) -> None:
+        from aqt.reviewer import Reviewer
+        from aqt_shim import get_compat_report, reset_compat_report
+
+        reset_compat_report()
+        calls: list[str] = []
+        orig = Reviewer._showQuestion
+
+        def patched(self_rev, _old) -> None:
+            calls.append("before")
+            _old(self_rev)
+            calls.append("after")
+
+        Reviewer._showQuestion = wrap(orig, patched, pos="around")
+        self.mw.reviewer._showQuestion()
+        self.assertEqual(calls, ["before", "after"])
+        self.assertIn("Reviewer._showQuestion", get_compat_report()["monkeypatched"])
+        # Restore original method so tests stay isolated.
+        Reviewer._showQuestion = orig
+
+    def test_unshimmed_third_party_qt_imports(self) -> None:
+        from aqt_shim import get_compat_report, reset_compat_report
+
+        reset_compat_report()
+        from PyQt5.QtWidgets import QDialog as PyQt5Dialog  # type: ignore[import-not-found]
+        from PyQt6.QtSvgWidgets import QSvgWidget  # type: ignore[import-not-found]
+        from qtpy import QtWidgets as QtPyWidgets  # type: ignore[import-not-found]
+
+        self.assertIs(PyQt5Dialog, qt_shim.QDialog)
+        self.assertIs(QtPyWidgets.QWidget, qt_shim.QWidget)
+        svg = QSvgWidget()
+        self.assertIsInstance(svg, qt_shim.QObject)
+
+        report = get_compat_report()
+        self.assertIn("PyQt6.QtSvgWidgets", report["stubbed_modules"])
+        self.assertIn("PyQt6.QtSvgWidgets.QSvgWidget", report["stubbed_symbols"])
+
 
 if __name__ == "__main__":
     unittest.main()
