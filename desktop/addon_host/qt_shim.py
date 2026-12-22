@@ -941,3 +941,380 @@ class QMessageBox(QDialog):
     def warning(parent: Any, title: str, text: str) -> int:
         _emit_host("show_warning", {"title": title, "text": text})
         return QMessageBox.Ok
+
+
+# ---------------------------------------------------------------------------
+# Experimental Model / View & Custom paintEvent -> JSON Canvas Conversion
+# ---------------------------------------------------------------------------
+
+
+class QModelIndex:
+    def __init__(self, row: int = -1, column: int = -1, model: Any = None, internal: Any = None) -> None:
+        self._row = row
+        self._column = column
+        self._model = model
+        self._internal = internal
+
+    def row(self) -> int:
+        return self._row
+
+    def column(self) -> int:
+        return self._column
+
+    def isValid(self) -> bool:
+        return self._row >= 0 and self._column >= 0
+
+    def model(self) -> Any:
+        return self._model
+
+    def internalPointer(self) -> Any:
+        return self._internal
+
+    def data(self, role: int = 0) -> Any:
+        if self._model is None or not self.isValid():
+            return None
+        return self._model.data(self, role)
+
+
+class QAbstractItemModel(QObject):
+    def __init__(self, parent: QObject | None = None) -> None:
+        super().__init__(parent)
+        self.dataChanged = QtSignal("dataChanged")
+        self.layoutChanged = QtSignal("layoutChanged")
+        self.modelReset = QtSignal("modelReset")
+
+    def rowCount(self, parent: QModelIndex | None = None) -> int:
+        return 0
+
+    def columnCount(self, parent: QModelIndex | None = None) -> int:
+        return 0
+
+    def data(self, index: QModelIndex, role: int = 0) -> Any:
+        return None
+
+    def setData(self, index: QModelIndex, value: Any, role: int = 2) -> bool:
+        return False
+
+    def headerData(self, section: int, orientation: int, role: int = 0) -> Any:
+        return None
+
+    def index(self, row: int, column: int, parent: QModelIndex | None = None) -> QModelIndex:
+        return QModelIndex(row, column, self)
+
+    def parent(self, index: QModelIndex | None = None) -> Any:
+        if index is None:
+            return super().parent()
+        return QModelIndex()
+
+
+class QStandardItem:
+    def __init__(self, text: str = "") -> None:
+        self._text = str(text)
+        self._data: dict[int, Any] = {}
+        self._children: list[list[QStandardItem]] = []
+        self._editable = True
+
+    def text(self) -> str:
+        return self._text
+
+    def setText(self, text: str) -> None:
+        self._text = str(text)
+
+    def setData(self, value: Any, role: int = 256) -> None:
+        self._data[role] = value
+
+    def data(self, role: int = 256) -> Any:
+        if role == 0:
+            return self._text
+        return self._data.get(role)
+
+    def appendRow(self, item_or_row: QStandardItem | list[QStandardItem]) -> None:
+        row = item_or_row if isinstance(item_or_row, list) else [item_or_row]
+        self._children.append(row)
+
+    def rowCount(self) -> int:
+        return len(self._children)
+
+    def child(self, row: int, column: int = 0) -> QStandardItem | None:
+        if 0 <= row < len(self._children) and 0 <= column < len(self._children[row]):
+            return self._children[row][column]
+        return None
+
+    def to_tree_dict(self) -> dict[str, Any]:
+        node: dict[str, Any] = {"text": self._text}
+        if self._children:
+            node["children"] = [row[0].to_tree_dict() for row in self._children if row]
+        return node
+
+
+class QStandardItemModel(QAbstractItemModel):
+    def __init__(self, rows: int = 0, columns: int = 0, parent: QObject | None = None) -> None:
+        super().__init__(parent)
+        self._rows: list[list[QStandardItem]] = [
+            [QStandardItem("") for _ in range(columns)] for _ in range(rows)
+        ]
+        self._headers: list[str] = []
+
+    def setHorizontalHeaderLabels(self, labels: list[str]) -> None:
+        self._headers = [str(label) for label in labels]
+        self.layoutChanged.emit()
+
+    def headerData(self, section: int, orientation: int = Qt.Orientation.Horizontal, role: int = 0) -> Any:
+        if orientation == Qt.Orientation.Horizontal and 0 <= section < len(self._headers):
+            return self._headers[section]
+        return str(section + 1)
+
+    def appendRow(self, item_or_row: QStandardItem | list[QStandardItem]) -> None:
+        row = item_or_row if isinstance(item_or_row, list) else [item_or_row]
+        self._rows.append(row)
+        self.layoutChanged.emit()
+
+    def setItem(self, row: int, column: int, item: QStandardItem) -> None:
+        while len(self._rows) <= row:
+            self._rows.append([])
+        while len(self._rows[row]) <= column:
+            self._rows[row].append(QStandardItem(""))
+        self._rows[row][column] = item
+        self.dataChanged.emit(self.index(row, column), self.index(row, column))
+
+    def item(self, row: int, column: int = 0) -> QStandardItem | None:
+        if 0 <= row < len(self._rows) and 0 <= column < len(self._rows[row]):
+            return self._rows[row][column]
+        return None
+
+    def rowCount(self, parent: QModelIndex | None = None) -> int:
+        return len(self._rows)
+
+    def columnCount(self, parent: QModelIndex | None = None) -> int:
+        if self._headers:
+            return len(self._headers)
+        return max((len(r) for r in self._rows), default=0)
+
+    def data(self, index: QModelIndex, role: int = 0) -> Any:
+        item = self.item(index.row(), index.column())
+        return item.data(role) if item is not None else None
+
+    def setData(self, index: QModelIndex, value: Any, role: int = 2) -> bool:
+        item = self.item(index.row(), index.column())
+        if item is None:
+            return False
+        if role in (0, 2):
+            item.setText("" if value is None else str(value))
+        else:
+            item.setData(value, role)
+        self.dataChanged.emit(index, index)
+        return True
+
+    def serialize_table(self) -> dict[str, Any]:
+        cols = self.columnCount()
+        headers = [str(self.headerData(c, Qt.Orientation.Horizontal)) for c in range(cols)]
+        rows = [
+            [self.data(self.index(r, c), 0) for c in range(cols)]
+            for r in range(self.rowCount())
+        ]
+        return {"headers": headers, "rows": rows}
+
+    def serialize_tree(self) -> list[dict[str, Any]]:
+        return [row[0].to_tree_dict() for row in self._rows if row]
+
+
+class QHeaderView(QWidget):
+    class ResizeMode:
+        Interactive = 0
+        Stretch = 1
+        Fixed = 2
+        ResizeToContents = 3
+
+    def __init__(self, orientation: int = Qt.Orientation.Horizontal, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._orientation = orientation
+        self._visible = True
+
+    def setSectionResizeMode(self, *args: Any) -> None:
+        pass
+
+    def setStretchLastSection(self, stretch: bool) -> None:
+        pass
+
+
+class _AbstractItemView(QWidget):
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._model: QAbstractItemModel | None = None
+        self._selected_row = -1
+        self._h_header = QHeaderView(Qt.Orientation.Horizontal, self)
+        self._v_header = QHeaderView(Qt.Orientation.Vertical, self)
+        self.clicked = QtSignal("clicked")
+        self.doubleClicked = QtSignal("doubleClicked")
+
+    def setModel(self, model: QAbstractItemModel | None) -> None:
+        self._model = model
+
+    def model(self) -> QAbstractItemModel | None:
+        return self._model
+
+    def horizontalHeader(self) -> QHeaderView:
+        return self._h_header
+
+    def verticalHeader(self) -> QHeaderView:
+        return self._v_header
+
+    def setSelectionBehavior(self, behavior: int) -> None:
+        pass
+
+    def setSortingEnabled(self, enabled: bool) -> None:
+        pass
+
+    def handle_event(self, event: str, value: Any = None) -> dict[str, Any]:
+        if event in ("select", "activate") and isinstance(value, dict):
+            row = int(value.get("row", -1))
+            col = int(value.get("column", 0))
+            self._selected_row = row
+            idx = self._model.index(row, col) if self._model is not None else QModelIndex(row, col)
+            if event == "select":
+                self.clicked.emit(idx)
+            else:
+                self.doubleClicked.emit(idx)
+            return {"ok": True, "row": row, "column": col}
+        return super().handle_event(event, value)
+
+
+class QTableView(_AbstractItemView):
+    """Experimental QTableView serialized to a JSON table descriptor for Svelte."""
+
+    def _serialize_props(self) -> dict[str, Any]:
+        if isinstance(self._model, QStandardItemModel):
+            data = self._model.serialize_table()
+        elif self._model is not None:
+            cols = self._model.columnCount()
+            rows = self._model.rowCount()
+            data = {
+                "headers": [str(self._model.headerData(c, Qt.Orientation.Horizontal)) for c in range(cols)],
+                "rows": [
+                    [self._model.data(self._model.index(r, c), 0) for c in range(cols)]
+                    for r in range(rows)
+                ],
+            }
+        else:
+            data = {"headers": [], "rows": []}
+        return {
+            "component": "table",
+            "selectedRow": self._selected_row,
+            **data,
+        }
+
+
+class QTreeView(_AbstractItemView):
+    """Experimental QTreeView serialized to a hierarchical JSON tree for Svelte."""
+
+    def setHeaderHidden(self, hide: bool) -> None:
+        self._h_header.setVisible(not hide)
+
+    def expandAll(self) -> None:
+        self.setProperty("expandedAll", True)
+
+    def _serialize_props(self) -> dict[str, Any]:
+        nodes = self._model.serialize_tree() if isinstance(self._model, QStandardItemModel) else []
+        return {
+            "component": "tree",
+            "selectedRow": self._selected_row,
+            "nodes": nodes,
+        }
+
+
+class QPen:
+    def __init__(self, color: QColor | str = "#000000", width: float = 1.0) -> None:
+        self._color = color.name() if isinstance(color, QColor) else str(color)
+        self._width = float(width)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"color": self._color, "width": self._width}
+
+
+class QBrush:
+    def __init__(self, color: QColor | str = "transparent") -> None:
+        self._color = color.name() if isinstance(color, QColor) else str(color)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"color": self._color}
+
+
+class QPaintEvent(QEvent):
+    def __init__(self, rect: QRect | None = None) -> None:
+        super().__init__(12)
+        self._rect = rect or QRect(0, 0, 0, 0)
+
+    def rect(self) -> QRect:
+        return self._rect
+
+
+class QPainter:
+    """Experimental QPainter converting paintEvent calls into JSON vector commands."""
+
+    _active_commands: dict[int, list[dict[str, Any]]] = {}
+
+    def __init__(self, device: QWidget | None = None) -> None:
+        self._device = device
+        self._pen = QPen()
+        self._brush = QBrush()
+        self._font = QFont()
+        self.commands: list[dict[str, Any]] = []
+        if device is not None:
+            self._active_commands[id(device)] = self.commands
+
+    def begin(self, device: QWidget) -> bool:
+        self._device = device
+        self._active_commands[id(device)] = self.commands
+        return True
+
+    def end(self) -> bool:
+        return True
+
+    def setRenderHint(self, hint: Any, on: bool = True) -> None:
+        self.commands.append({"op": "setRenderHint", "on": bool(on)})
+
+    def setPen(self, pen: QPen | QColor | str) -> None:
+        self._pen = pen if isinstance(pen, QPen) else QPen(pen)
+        self.commands.append({"op": "setPen", **self._pen.to_dict()})
+
+    def setBrush(self, brush: QBrush | QColor | str) -> None:
+        self._brush = brush if isinstance(brush, QBrush) else QBrush(brush)
+        self.commands.append({"op": "setBrush", **self._brush.to_dict()})
+
+    def setFont(self, font: QFont) -> None:
+        self._font = font
+        self.commands.append({"op": "setFont", "family": font.family(), "size": font.pointSize()})
+
+    def fillRect(self, x: float, y: float, w: float, h: float, color: QColor | QBrush | str) -> None:
+        c = color.name() if isinstance(color, QColor) else (color._color if isinstance(color, QBrush) else str(color))
+        self.commands.append({"op": "fillRect", "x": x, "y": y, "w": w, "h": h, "color": c})
+
+    def drawRect(self, x: float, y: float, w: float, h: float) -> None:
+        self.commands.append({"op": "drawRect", "x": x, "y": y, "w": w, "h": h})
+
+    def drawRoundedRect(self, x: float, y: float, w: float, h: float, rx: float, ry: float | None = None) -> None:
+        self.commands.append({"op": "drawRoundedRect", "x": x, "y": y, "w": w, "h": h, "rx": rx, "ry": rx if ry is None else ry})
+
+    def drawEllipse(self, x: float, y: float, w: float, h: float) -> None:
+        self.commands.append({"op": "drawEllipse", "x": x, "y": y, "w": w, "h": h})
+
+    def drawLine(self, x1: float, y1: float, x2: float, y2: float) -> None:
+        self.commands.append({"op": "drawLine", "x1": x1, "y1": y1, "x2": x2, "y2": y2})
+
+    def drawText(self, x: float, y: float, text: str) -> None:
+        self.commands.append({"op": "drawText", "x": x, "y": y, "text": str(text)})
+
+    @classmethod
+    def take_commands(cls, widget: QWidget) -> list[dict[str, Any]]:
+        return cls._active_commands.pop(id(widget), [])
+
+
+def render_paint_commands(widget: QWidget) -> list[dict[str, Any]]:
+    """Invoke a custom widget's paintEvent and capture its QPainter JSON commands."""
+    paint_fn = getattr(widget, "paintEvent", None)
+    if paint_fn is None:
+        return []
+    event = QPaintEvent(QRect(0, 0, widget.size().width(), widget.size().height()))
+    paint_fn(event)
+    return QPainter.take_commands(widget)
+
