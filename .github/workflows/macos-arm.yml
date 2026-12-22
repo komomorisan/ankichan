@@ -101,7 +101,7 @@ jobs:
         if: inputs['build-desktop'] == true
         run: |
           if [ ! -f out/sveltekit/index.html ]; then
-            ./ninja out/sveltekit.marker
+            ./ninja sveltekit
           fi
 
       - name: Build ankichan-desktop macOS bundle
