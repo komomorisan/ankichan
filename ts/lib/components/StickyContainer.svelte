@@ -29,9 +29,11 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         right: 0;
         z-index: var(--z-index, 50);
 
-        background: var(--sticky-bg, var(--canvas));
+        background: color-mix(in srgb, var(--sticky-bg, var(--canvas)) 88%, transparent);
+        backdrop-filter: blur(var(--blur, 20px));
+        -webkit-backdrop-filter: blur(var(--blur, 20px));
         border-style: solid;
-        border-color: var(--sticky-border, var(--border));
+        border-color: var(--sticky-border, var(--border-subtle));
         border-width: var(--sticky-borders, 0);
     }
 </style>

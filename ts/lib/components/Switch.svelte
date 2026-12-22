@@ -35,8 +35,14 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         -webkit-appearance: none;
         appearance: none;
         height: 1.5em;
+        border-radius: var(--border-radius-large);
         /* otherwise the switch circle shows slightly off-centered */
         margin-top: 0;
+        transition:
+            background-color var(--transition) ease,
+            background-position var(--transition) ease,
+            border-color var(--transition) ease,
+            box-shadow var(--transition) ease;
 
         .form-switch & {
             width: 3em;

@@ -60,8 +60,12 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         background: none;
         box-shadow: none !important;
         border: none;
-        border-radius: 0;
+        border-radius: 8px;
+        margin: 1px 0;
         color: var(--fg);
+        transition:
+            background-color var(--transition) ease,
+            color var(--transition) ease;
 
         &:hover {
             border: none;

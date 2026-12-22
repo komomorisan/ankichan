@@ -29,5 +29,7 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
     .button-group {
         display: flex;
         flex-flow: row var(--buttons-wrap);
+        border-radius: 12px;
+        gap: 2px;
     }
 </style>
