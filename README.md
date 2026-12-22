@@ -1,11 +1,10 @@
-# Anki
+# Ankichan
 
 [![Build Status](https://github.com/ankitects/anki/actions/workflows/ci.yml/badge.svg)](https://github.com/ankitects/anki/actions/workflows/ci.yml)
 [![Documentation](https://img.shields.io/badge/docs-dev--docs.ankiweb.net-blue)](https://dev-docs.ankiweb.net/en/latest/)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=ankitects_anki&metric=coverage)](https://sonarcloud.io/summary/new_code?id=ankitects_anki)
 
-This repo contains the source code for the computer version of
-[Anki](https://apps.ankiweb.net).
+Ankichan is a foolish experimental Anki fork transitioned to Rust with backwards python compatibility.
 
 ## About
 
