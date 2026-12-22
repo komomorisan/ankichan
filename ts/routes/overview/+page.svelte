@@ -11,17 +11,19 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         getCurrentDeck,
         rebuildFilteredDeck,
     } from "@generated/backend";
+    import { Button } from "@svar-ui/svelte-core";
+    import { Toolbar } from "@svar-ui/svelte-toolbar";
+    import type { IToolbarItem } from "@svar-ui/svelte-toolbar";
     import { onMount } from "svelte";
 
     import TopToolbar from "#lib/components/TopToolbar.svelte";
 
-    export let deckName = "Deck";
-    export let description = "";
-    export let newCount = 0;
-    export let learnCount = 0;
-    export let reviewCount = 0;
-    export let isFiltered = false;
-
+    let deckName = "Deck";
+    let description = "";
+    let newCount = 0;
+    let learnCount = 0;
+    let reviewCount = 0;
+    let isFiltered = false;
     let deckId: bigint | null = null;
     let errorMessage = "";
 
@@ -61,208 +63,114 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         }
     }
 
-    function studyNow(): void {
-        window.location.href = "/reviewer";
-    }
-
-    function openOptions(): void {
-        window.location.href =
-            deckId !== null ? `/deck-options/${deckId}` : "/deck-options";
-    }
-
-    function openCustomStudy(): void {
-        window.location.href = "/custom-study";
-    }
-
     async function rebuildDeck(): Promise<void> {
         if (deckId === null) return;
-        try {
-            await rebuildFilteredDeck({ did: deckId });
-            await loadOverview();
-        } catch (err) {
-            errorMessage = err instanceof Error ? err.message : String(err);
-        }
+        await rebuildFilteredDeck({ did: deckId });
+        await loadOverview();
     }
 
     async function emptyDeck(): Promise<void> {
         if (deckId === null) return;
-        try {
-            await emptyFilteredDeck({ did: deckId });
-            await loadOverview();
-        } catch (err) {
-            errorMessage = err instanceof Error ? err.message : String(err);
-        }
+        await emptyFilteredDeck({ did: deckId });
+        await loadOverview();
     }
+
+    // Matches qt/aqt/overview.py _make_bottom_links.
+    $: bottomItems = [
+        { comp: "spacer" },
+        {
+            comp: "button",
+            text: "Options",
+            handler: () => {
+                window.location.href =
+                    deckId !== null ? `/deck-options/${deckId}` : "/deck-options";
+            },
+        },
+        ...(isFiltered
+            ? [
+                  { comp: "button", text: "Rebuild", handler: rebuildDeck },
+                  { comp: "button", text: "Empty", handler: emptyDeck },
+              ]
+            : [
+                  {
+                      comp: "button",
+                      text: "Custom Study",
+                      handler: () => (window.location.href = "/custom-study"),
+                  },
+              ]),
+        { comp: "spacer" },
+    ] satisfies IToolbarItem[];
 
     onMount(() => {
         loadOverview();
     });
 </script>
 
-<TopToolbar active="decks" />
+<div class="page-shell">
+    <TopToolbar active="decks" />
 
-<main class="overview-page">
-    <section class="overview-card">
-        <h1 class="deck-title">{deckName}</h1>
+    <main class="overview-body">
+        <h2>{deckName}</h2>
 
-        <div class="stats-grid">
-            <div class="stat-pill">
-                <span class="stat-label">New</span>
-                <span class="stat-value new-count">{newCount}</span>
-            </div>
-            <div class="stat-pill">
-                <span class="stat-label">Learning</span>
-                <span class="stat-value learn-count">{learnCount}</span>
-            </div>
-            <div class="stat-pill">
-                <span class="stat-label">To Review</span>
-                <span class="stat-value review-count">{reviewCount}</span>
-            </div>
-        </div>
+        {#if errorMessage}
+            <p role="alert">{errorMessage}</p>
+        {/if}
 
-        <div class="cta-row">
-            <button type="button" class="study-btn" on:click={studyNow}>
+        <div class="overview-row">
+            <table class="counts-table">
+                <tbody>
+                    <tr><td>New</td><td class="new-count">{newCount}</td></tr>
+                    <tr><td>Learning</td><td class="learn-count">{learnCount}</td></tr>
+                    <tr><td>To Review</td><td class="review-count">{reviewCount}</td></tr>
+                </tbody>
+            </table>
+
+            <Button
+                type="primary"
+                onclick={() => (window.location.href = "/reviewer")}
+            >
                 Study Now
-            </button>
-        </div>
-
-        <div class="secondary-actions">
-            <button type="button" class="ghost-pill" on:click={openOptions}>Options</button>
-            {#if isFiltered}
-                <button type="button" class="ghost-pill" on:click={rebuildDeck}>Rebuild</button>
-                <button type="button" class="ghost-pill" on:click={emptyDeck}>Empty</button>
-            {:else}
-                <button type="button" class="ghost-pill" on:click={openCustomStudy}>Custom Study</button>
-            {/if}
+            </Button>
         </div>
 
         {#if description}
-            <div class="description-box">
-                {description}
-            </div>
+            <p class="deck-desc">{description}</p>
         {/if}
+    </main>
 
-        {#if errorMessage}
-            <p class="description-box" role="alert">{errorMessage}</p>
-        {/if}
-    </section>
-</main>
+    <Toolbar items={bottomItems} />
+</div>
 
-<style lang="scss">
-    .overview-page {
-        max-width: 620px;
-        margin: 2.5rem auto;
-        padding: 0 1rem;
-    }
-
-    .overview-card {
-        background: var(--canvas-elevated);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--border-radius-medium, 16px);
-        padding: 2rem 1.75rem;
-        text-align: center;
-        box-shadow:
-            0 1px 3px rgba(0, 0, 0, 0.05),
-            0 8px 28px rgba(0, 0, 0, 0.07);
+<style>
+    .page-shell {
+        height: 100%;
         display: flex;
         flex-direction: column;
-        gap: 1.5rem;
     }
 
-    .deck-title {
-        margin: 0;
-        font-size: 1.5rem;
-        font-weight: 600;
-        color: var(--fg);
-    }
-
-    .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.75rem;
-    }
-
-    .stat-pill {
-        background: var(--canvas-inset);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--border-radius, 10px);
-        padding: 0.85rem 0.5rem;
+    .overview-body {
+        flex: 1;
         display: flex;
         flex-direction: column;
-        gap: 0.25rem;
-    }
-
-    .stat-label {
-        font-size: 0.8rem;
-        color: var(--fg-subtle);
-        font-weight: 500;
-    }
-
-    .stat-value {
-        font-size: 1.4rem;
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
-    }
-
-    .study-btn {
-        appearance: none;
-        border: none;
-        background: var(--button-primary-bg);
-        color: #fff;
-        font-size: 1rem;
-        font-weight: 600;
-        padding: 0.65rem 2.25rem;
-        border-radius: var(--border-radius-large, 9999px);
-        cursor: pointer;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
-        transition:
-            filter var(--transition, 180ms) ease,
-            transform 120ms ease;
-
-        &:hover {
-            filter: brightness(1.06);
-        }
-
-        &:active {
-            transform: scale(0.97);
-        }
-    }
-
-    .secondary-actions {
-        display: flex;
+        align-items: center;
         justify-content: center;
-        flex-wrap: wrap;
-        gap: 0.5rem;
+        gap: 16px;
+        padding: 24px;
     }
 
-    .ghost-pill {
-        appearance: none;
-        border: 1px solid var(--border-subtle);
-        background: transparent;
-        color: var(--fg);
-        font-size: 0.875rem;
-        font-weight: 500;
-        padding: 0.4rem 1rem;
-        border-radius: var(--border-radius-large, 9999px);
-        cursor: pointer;
-        transition:
-            background-color var(--transition, 180ms) ease,
-            border-color var(--transition, 180ms) ease;
-
-        &:hover {
-            background: var(--canvas-inset);
-            border-color: var(--border);
-        }
+    .overview-row {
+        display: flex;
+        align-items: center;
+        gap: 32px;
     }
 
-    .description-box {
-        text-align: start;
+    .counts-table td {
+        padding: 4px 12px;
+    }
+
+    .deck-desc {
+        max-width: 480px;
         white-space: pre-wrap;
-        background: var(--canvas-inset);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--border-radius, 10px);
-        padding: 1rem;
-        color: var(--fg-subtle);
-        font-size: 0.92rem;
+        color: var(--wx-color-font-alt);
     }
 </style>
