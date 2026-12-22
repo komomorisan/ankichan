@@ -70,6 +70,11 @@ cat > "$CONTENTS_DIR/Info.plist" <<'EOF'
 </plist>
 EOF
 
+# Seal bundle resources into Contents/_CodeSignature/CodeResources so macOS arm64
+# does not reject the linker's bare ad-hoc binary signature as incomplete.
+codesign --force --deep --sign "${SIGN_IDENTITY:--}" "$APP_DIR"
+codesign --verify --deep --strict --verbose=2 "$APP_DIR"
+
 ARCHIVE_PATH="$OUT_DIR/ankichan-desktop-macos-arm64.zip"
 rm -f "$ARCHIVE_PATH"
 ditto -c -k --keepParent "$APP_DIR" "$ARCHIVE_PATH"
