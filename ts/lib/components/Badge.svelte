@@ -42,15 +42,10 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
     .badge {
         color: var(--badge-color, inherit);
         border: none;
-        border-radius: var(--border-radius-large);
         background: transparent;
         padding: 0;
         /* remove default macOS styling */
         box-shadow: none;
-        transition:
-            background-color var(--transition) ease,
-            color var(--transition) ease,
-            opacity var(--transition) ease;
     }
 
     .badge:hover,

@@ -18,9 +18,7 @@
 
     &::-webkit-scrollbar-thumb {
         background: vars.color(scrollbar-bg);
-        border-radius: vars.prop(border-radius-large);
-        border: 3px solid transparent;
-        background-clip: content-box;
+        border-radius: vars.prop(border-radius);
 
         &:horizontal {
             min-width: 50px;
@@ -32,12 +30,10 @@
 
         &:hover {
             background: vars.color(scrollbar-bg-hover);
-            background-clip: content-box;
         }
 
         &:active {
             background: vars.color(scrollbar-bg-active);
-            background-clip: content-box;
         }
     }
 
@@ -46,7 +42,7 @@
     }
 
     &::-webkit-scrollbar-track {
-        border-radius: vars.prop(border-radius-large);
+        border-radius: 5px;
         background-color: transparent;
     }
 }

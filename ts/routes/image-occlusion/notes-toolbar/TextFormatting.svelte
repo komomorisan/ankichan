@@ -60,15 +60,15 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 <style lang="scss">
     :global(.note-tool-icon-button) {
         padding: 4px !important;
-        border-radius: 6px !important;
+        border-radius: 2px !important;
         padding: 0px 6px 0px 6px !important;
     }
 
     :global(.left-border-radius) {
-        border-radius: var(--border-radius) 0 0 var(--border-radius) !important;
+        border-radius: 5px 0 0 5px !important;
     }
 
     :global(.right-border-radius) {
-        border-radius: 0 var(--border-radius) var(--border-radius) 0 !important;
+        border-radius: 0 5px 5px 0 !important;
     }
 </style>

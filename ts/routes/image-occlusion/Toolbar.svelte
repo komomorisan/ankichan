@@ -525,23 +525,23 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
     }
 
     :global(.left-border-radius) {
-        border-radius: var(--border-radius) 0 0 var(--border-radius) !important;
+        border-radius: 5px 0 0 5px !important;
     }
 
     :global([dir="rtl"] .left-border-radius) {
-        border-radius: 0 var(--border-radius) var(--border-radius) 0 !important;
+        border-radius: 0 5px 5px 0 !important;
     }
 
     :global(.right-border-radius) {
-        border-radius: 0 var(--border-radius) var(--border-radius) 0 !important;
+        border-radius: 0 5px 5px 0 !important;
     }
 
     :global([dir="rtl"] .right-border-radius) {
-        border-radius: var(--border-radius) 0 0 var(--border-radius) !important;
+        border-radius: 5px 0 0 5px !important;
     }
 
     :global(.border-radius) {
-        border-radius: var(--border-radius) !important;
+        border-radius: 5px !important;
     }
 
     :global(.top-tool-icon-button) {
@@ -605,7 +605,7 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
     }
 
     :global(.icon-border-radius) {
-        border-radius: var(--border-radius) !important;
+        border-radius: 5px !important;
     }
 
     :global(.dropdown-tool-mode) {

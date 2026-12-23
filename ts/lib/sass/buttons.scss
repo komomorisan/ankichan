@@ -27,23 +27,12 @@ button {
     background: var(--button-bg);
     border-radius: var(--border-radius);
     border: 1px solid var(--border-subtle);
-    transition:
-        background-color var(--transition) ease,
-        border-color var(--transition) ease,
-        box-shadow var(--transition) ease,
-        transform 120ms ease;
     &:hover {
         background: var(--button-gradient-start);
         border: 1px solid var(--border);
     }
-    &:active:not(:disabled) {
-        transform: scale(0.98);
-    }
-    &:focus-visible {
-        box-shadow: 0 0 0 3px var(--focus-color);
-    }
     font-weight: 500;
-    padding: 8px 12px;
+    padding: 8px 10px;
     margin: 0 4px;
 
     @include button.base;

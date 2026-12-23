@@ -78,7 +78,7 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         padding: 12px 16px;
         background-color: var(--canvas-elevated);
         border: 1px solid var(--border);
-        border-radius: var(--border-radius);
+        border-radius: 6px;
         transition: all 0.2s ease;
         font-size: 14px;
         line-height: 1.4;

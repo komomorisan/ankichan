@@ -69,8 +69,6 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 
         max-height: var(--container-height);
         margin: 0 auto;
-        border-radius: 14px;
-        border: 1px solid var(--border-subtle);
     }
 
     .table {
@@ -82,14 +80,13 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
             text-overflow: ellipsis;
             overflow: hidden;
             border: 1px solid var(--border-subtle);
-            padding: 0.35rem 0.65rem;
+            padding: 0.25rem 0.5rem;
             max-width: 15em;
         }
 
         :global(th) {
-            background: var(--canvas-inset);
+            background: var(--border);
             text-align: center;
-            font-weight: 600;
         }
 
         :global(thead) {

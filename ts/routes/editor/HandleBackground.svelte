@@ -20,7 +20,7 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         width: 100%;
         height: 100%;
         background-color: var(--handle-background-color, #aaa);
-        border-radius: var(--border-radius);
+        border-radius: 5px;
         opacity: 0.2;
     }
 </style>

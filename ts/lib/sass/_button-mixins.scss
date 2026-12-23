@@ -55,12 +55,6 @@
 ) {
     -webkit-appearance: none;
     cursor: pointer;
-    transition:
-        background-color var(--transition) ease,
-        border-color var(--transition) ease,
-        color var(--transition) ease,
-        box-shadow var(--transition) ease,
-        transform 120ms ease;
     @if $border {
         @if $primary {
             border: none;
@@ -79,18 +73,14 @@
         color: var(--fg);
     }
 
-    &:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px var(--shadow-focus);
-    }
-
     @if ($with-active) {
-        &:active:not([disabled]) {
-            transform: scale(0.97);
+        &:active {
+            @include impressed-shadow(0.35);
             border-color: var(--border-subtle);
         }
         @if ($active-class != "") {
             &.#{$active-class} {
+                @include impressed-shadow(0.35);
                 background: var(--button-primary-bg);
                 color: white;
                 border-color: var(--border);

@@ -49,7 +49,7 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         align-items: center;
         padding: 1rem;
         background-color: #fff;
-        border-radius: var(--border-radius-medium);
+        border-radius: 0.5rem;
         box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
         width: 60%;
         justify-content: space-between;

@@ -73,12 +73,9 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         @include elevation.elevation(8);
 
         align-self: flex-start;
-        border-radius: 14px;
+        border-radius: var(--border-radius);
         background-color: var(--canvas-elevated);
         border: 1px solid var(--border-subtle);
-        box-shadow:
-            0 4px 12px rgba(0, 0, 0, 0.08),
-            0 12px 32px rgba(0, 0, 0, 0.14);
 
         min-width: var(--popover-width, 1rem);
         max-width: 95vw;

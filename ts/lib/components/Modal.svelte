@@ -92,17 +92,11 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 <style lang="scss">
     .modal {
         z-index: 1066;
-        background-color: rgba($color: black, $alpha: 0.42);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
+        background-color: rgba($color: black, $alpha: 0.5);
     }
 
     .modal-content {
-        background-color: var(--canvas-elevated, var(--canvas));
+        background-color: var(--canvas);
         color: var(--fg);
-        border-radius: 18px;
-        border: 1px solid var(--border-subtle);
-        box-shadow: 0 20px 54px rgba(0, 0, 0, 0.24);
-        overflow: hidden;
     }
 </style>

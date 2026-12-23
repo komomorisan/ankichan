@@ -1,17 +1,7 @@
 @import "../lib/sass/base";
 
-// override Bootstrap transition duration & rounded geometry
+// override Bootstrap transition duration
 $carousel-transition: var(--transition);
-$border-radius: 10px;
-$border-radius-sm: 8px;
-$border-radius-lg: 16px;
-$border-radius-pill: 9999px;
-$modal-content-border-radius: 18px;
-$btn-border-radius: 10px;
-$btn-border-radius-sm: 8px;
-$btn-border-radius-lg: 9999px;
-$badge-border-radius: 9999px;
-$alert-border-radius: 12px;
 
 @import "bootstrap/scss/buttons";
 @import "bootstrap/scss/button-group";
@@ -27,63 +17,8 @@ $alert-border-radius: 12px;
 input[type="text"],
 input[type="date"],
 textarea {
-    padding: 0.45rem 0.75rem;
+    padding-inline: 0.5rem;
     background: var(--canvas-inset);
-    border-radius: var(--border-radius);
-    border: 1px solid var(--border-subtle);
-    transition:
-        border-color var(--transition) ease,
-        background-color var(--transition) ease,
-        box-shadow var(--transition) ease;
-
-    &:hover:not(:disabled):not(:focus) {
-        border-color: var(--border);
-    }
-
-    &:focus {
-        outline: none;
-        border-color: var(--border-focus);
-        box-shadow: 0 0 0 3px var(--shadow-focus);
-    }
-}
-
-.modal-content {
-    border-radius: 18px;
-    border: 1px solid var(--border-subtle);
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
-    overflow: hidden;
-}
-
-.modal-backdrop {
-    backdrop-filter: blur(4px);
-}
-
-.btn {
-    border-radius: var(--border-radius);
-    transition:
-        background-color var(--transition) ease,
-        border-color var(--transition) ease,
-        box-shadow var(--transition) ease,
-        transform 120ms ease;
-
-    &:active:not(:disabled) {
-        transform: scale(0.98);
-    }
-
-    &:focus-visible {
-        box-shadow: 0 0 0 3px var(--shadow-focus);
-    }
-}
-
-.btn-primary {
-    border-radius: var(--border-radius-large);
-}
-
-.btn-close {
-    border-radius: var(--border-radius-large);
-    transition:
-        background-color var(--transition) ease,
-        opacity var(--transition) ease;
 }
 
 input {

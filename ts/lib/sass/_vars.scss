@@ -22,19 +22,19 @@ $vars: (
             default: (
                 "Used to round corners of various UI elements",
                 (
-                    default: 10px,
+                    default: 5px,
                 ),
             ),
             medium: (
                 "Used for container corners",
                 (
-                    default: 16px,
+                    default: 12px,
                 ),
             ),
             large: (
                 "Used for pill-shaped buttons",
                 (
-                    default: 9999px,
+                    default: 15px,
                 ),
             ),
         ),

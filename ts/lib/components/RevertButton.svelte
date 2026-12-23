@@ -73,10 +73,6 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 <style lang="scss">
     :global(.badge) {
         cursor: pointer;
-        border-radius: var(--border-radius-large);
-        transition:
-            background-color var(--transition) ease,
-            opacity var(--transition) ease;
     }
 
     .hide :global(.badge) {

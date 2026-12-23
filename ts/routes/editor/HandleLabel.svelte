@@ -30,7 +30,7 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         color: white;
         background-color: rgba(0 0 0 / 0.4);
         border-color: black;
-        border-radius: var(--border-radius);
+        border-radius: 5px;
         padding: 0 5px;
 
         pointer-events: none;

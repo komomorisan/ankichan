@@ -855,6 +855,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@lit-labs/ssr-dom-shim@npm:^1.1.2":
+  version: 1.6.0
+  resolution: "@lit-labs/ssr-dom-shim@npm:1.6.0"
+  checksum: 10c0/deffcfd765d268820beef600a1c1cf9d3cf1a5cb4bbe7e80843796ff33d1a122f4e5651ef4a44b33d36e5fa6538e6ee87a95b9d40b4a26cabf3c35b45194c87a
+  languageName: node
+  linkType: hard
+
 "@mdi/svg@npm:^7.0.96":
   version: 7.4.47
   resolution: "@mdi/svg@npm:7.4.47"
@@ -1383,6 +1390,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@sap-theming/theming-base-content@npm:11.36.4":
+  version: 11.36.4
+  resolution: "@sap-theming/theming-base-content@npm:11.36.4"
+  checksum: 10c0/cb12afcde87e2b96da7b967841972538511b34895b4423886935fb8f9c0601647b794aa698e650cf936e473495b016f489abc675c43fc0742ef97c483bae933c
+  languageName: node
+  linkType: hard
+
 "@sqltools/formatter@npm:^1.2.2":
   version: 1.2.5
   resolution: "@sqltools/formatter@npm:1.2.5"
@@ -1394,127 +1408,6 @@ __metadata:
   version: 1.1.0
   resolution: "@standard-schema/spec@npm:1.1.0"
   checksum: 10c0/d90f55acde4b2deb983529c87e8025fa693de1a5e8b49ecc6eb84d1fd96328add0e03d7d551442156c7432fd78165b2c26ff561b970a9a881f046abb78d6a526
-  languageName: node
-  linkType: hard
-
-"@svar-ui/core-locales@npm:2.6.3":
-  version: 2.6.3
-  resolution: "@svar-ui/core-locales@npm:2.6.3"
-  checksum: 10c0/8615755d157c7b8004f3be8dfb5dbbada479f070e5a2ba340b34a8cbc2ff61ba4ff67e0e002a2a0d0b538a0a73f090b21a725be6368a661deed33da21ece7879
-  languageName: node
-  linkType: hard
-
-"@svar-ui/grid-data-provider@npm:2.7.7":
-  version: 2.7.7
-  resolution: "@svar-ui/grid-data-provider@npm:2.7.7"
-  dependencies:
-    "@svar-ui/lib-data-provider": "npm:1.7.4"
-  checksum: 10c0/228797e3ece306f18abd77fc87e06ef33ec970ce278d2543629bc4537da4bfb6af3bedb0f400f1db0d0c158af92810968f2a6fd25ebae5d8f7982b47707c8281
-  languageName: node
-  linkType: hard
-
-"@svar-ui/grid-locales@npm:2.7.7":
-  version: 2.7.7
-  resolution: "@svar-ui/grid-locales@npm:2.7.7"
-  checksum: 10c0/3f76e10940aa77b75456922fdb0d232a335adf795ab519b74d385f172af395cf53535558b35ec28d1f6a2d06c5267b6a645f24190d91b25ea9a840ae0e6b3d79
-  languageName: node
-  linkType: hard
-
-"@svar-ui/grid-store@npm:2.7.7":
-  version: 2.7.7
-  resolution: "@svar-ui/grid-store@npm:2.7.7"
-  dependencies:
-    "@svar-ui/lib-dom": "npm:0.14.2"
-    "@svar-ui/lib-state": "npm:1.10.1"
-  checksum: 10c0/1bef978e480934a8d348724200d51eebbaea7b1b6bcc1e2405b5bb7721db6b715403453ba31652ba0c0057c5c38b22614ea02c9fc16c9298894ca6002333405c
-  languageName: node
-  linkType: hard
-
-"@svar-ui/lib-data-provider@npm:1.7.4":
-  version: 1.7.4
-  resolution: "@svar-ui/lib-data-provider@npm:1.7.4"
-  dependencies:
-    "@svar-ui/lib-state": "npm:1.10.1"
-  checksum: 10c0/de809bcd7995e42797ceee9fcab612118b0d7e86ad17db90136ed67f9bd961f8227264af846f9324f13c799eb7b126f473e7855fc36aab1c71293622c136eee0
-  languageName: node
-  linkType: hard
-
-"@svar-ui/lib-dom@npm:0.14.2":
-  version: 0.14.2
-  resolution: "@svar-ui/lib-dom@npm:0.14.2"
-  checksum: 10c0/940415977dd71aaf039d4ad9d8d9c24dc37d98a8a32b3d68958ef8c24f65f00f98323d5158ecffe99351b657b2baa2ed9cbaccc4fa4ceb39906837ea0ea5fe29
-  languageName: node
-  linkType: hard
-
-"@svar-ui/lib-state@npm:1.10.1, @svar-ui/lib-state@npm:^1.10.1":
-  version: 1.10.1
-  resolution: "@svar-ui/lib-state@npm:1.10.1"
-  checksum: 10c0/57ce281b08a19fdbabdfc2fcfcda2cf896c52b365c16e09382a2a8ecdb51aa6b41125e84847a8de532176444849d5f825166cdddaa36bb2e2274bfdb9340ee3b
-  languageName: node
-  linkType: hard
-
-"@svar-ui/lib-svelte@npm:0.5.3":
-  version: 0.5.3
-  resolution: "@svar-ui/lib-svelte@npm:0.5.3"
-  dependencies:
-    "@svar-ui/lib-state": "npm:^1.10.1"
-  checksum: 10c0/d29fe9b94962dcff040ddbf1f5095dcf6cee80044e23c22e6da1ed2d3d51e986716702565ecc604f2abe2ad8a48ea255a54a45ef6e04f5b62b59bbea2c3c87e6
-  languageName: node
-  linkType: hard
-
-"@svar-ui/svelte-core@npm:2.6.3, @svar-ui/svelte-core@npm:^2.6.0":
-  version: 2.6.3
-  resolution: "@svar-ui/svelte-core@npm:2.6.3"
-  dependencies:
-    "@svar-ui/core-locales": "npm:2.6.3"
-    "@svar-ui/lib-dom": "npm:0.14.2"
-    "@svar-ui/lib-svelte": "npm:0.5.3"
-  peerDependencies:
-    svelte: ^5.0.0
-  checksum: 10c0/f13a08e72d141a4dd87746fd8ce4ba34388000e8349cfb220116553c59404877baf5df305fe849d41c8cc01329840e12f462a8bb8ee9a4c3f973e4b8c6fbca26
-  languageName: node
-  linkType: hard
-
-"@svar-ui/svelte-grid@npm:^2.6.0":
-  version: 2.7.7
-  resolution: "@svar-ui/svelte-grid@npm:2.7.7"
-  dependencies:
-    "@svar-ui/grid-data-provider": "npm:2.7.7"
-    "@svar-ui/grid-locales": "npm:2.7.7"
-    "@svar-ui/grid-store": "npm:2.7.7"
-    "@svar-ui/lib-dom": "npm:0.14.2"
-    "@svar-ui/lib-state": "npm:1.10.1"
-    "@svar-ui/lib-svelte": "npm:0.5.3"
-    "@svar-ui/svelte-core": "npm:2.6.3"
-    "@svar-ui/svelte-menu": "npm:2.6.3"
-    "@svar-ui/svelte-toolbar": "npm:2.6.3"
-  peerDependencies:
-    svelte: ^5.0.0
-  checksum: 10c0/c1d665ed2319d83bccac6f2b439582e682f9ea3aa575d1ab276617cdace3751c06eda0e871866f4aefb8f8b83e5a0cd85a2d1103ec870e96f2a1e1b08d3d92f2
-  languageName: node
-  linkType: hard
-
-"@svar-ui/svelte-menu@npm:2.6.3, @svar-ui/svelte-menu@npm:^2.6.0":
-  version: 2.6.3
-  resolution: "@svar-ui/svelte-menu@npm:2.6.3"
-  dependencies:
-    "@svar-ui/lib-dom": "npm:0.14.2"
-    "@svar-ui/svelte-core": "npm:2.6.3"
-  peerDependencies:
-    svelte: ^5.0.0
-  checksum: 10c0/860010505c9f319b78f631e72ee1dccb1324b1443e35b2e506ee2be032f2422dd8fb2b58e49e3d82042c75a78eed2435790afdf441f632cff2a11bfb2a04a278
-  languageName: node
-  linkType: hard
-
-"@svar-ui/svelte-toolbar@npm:2.6.3, @svar-ui/svelte-toolbar@npm:^2.6.0":
-  version: 2.6.3
-  resolution: "@svar-ui/svelte-toolbar@npm:2.6.3"
-  dependencies:
-    "@svar-ui/lib-dom": "npm:0.14.2"
-    "@svar-ui/svelte-core": "npm:2.6.3"
-  peerDependencies:
-    svelte: ^5.0.0
-  checksum: 10c0/a9ae111f9ac8c91230c37a8e0bbec0013869c968b44b3608d336d8558bd0c2041536513b4e7d2dc24cafd611bc4baa14c9cda4605872f219a53276acfbc989a4
   languageName: node
   linkType: hard
 
@@ -1953,6 +1846,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/jquery@npm:~3.5.13":
+  version: 3.5.34
+  resolution: "@types/jquery@npm:3.5.34"
+  dependencies:
+    "@types/sizzle": "npm:*"
+  checksum: 10c0/c85eec82531912cc497c34daad3509cf54875a0457c64d82b4fe17a4a27a313150c0882b7dd345b7e98c9116e0bae64c3942b7a76f6edcd664efa701cd1f2d81
+  languageName: node
+  linkType: hard
+
 "@types/jqueryui@npm:^1.12.24":
   version: 1.12.24
   resolution: "@types/jqueryui@npm:1.12.24"
@@ -2008,6 +1910,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/openui5@npm:^1.151.0":
+  version: 1.154.0
+  resolution: "@types/openui5@npm:1.154.0"
+  dependencies:
+    "@types/jquery": "npm:~3.5.13"
+    "@types/qunit": "npm:^2.5.4"
+  checksum: 10c0/a0ae00b112c196d6891330ff43aea2937701f71e1175e24d409637a6c27e710deee1eec3544584f8b3035d65bd13799464984831454415c8b7057ae2cd6690dc
+  languageName: node
+  linkType: hard
+
+"@types/qunit@npm:^2.5.4":
+  version: 2.19.14
+  resolution: "@types/qunit@npm:2.19.14"
+  checksum: 10c0/5f1e5146061953b8be909e9202dd2ae4769ae3fdd984ede980d9f48f3167491bb59a67e365c9d8db5fc311b521d0710202a2c141d74e912b058dab233f30c588
+  languageName: node
+  linkType: hard
+
 "@types/semver@npm:^7.3.12":
   version: 7.5.8
   resolution: "@types/semver@npm:7.5.8"
@@ -2028,6 +1947,13 @@ __metadata:
   dependencies:
     "@types/estree": "npm:*"
   checksum: 10c0/1d30ccfbb84362fe7a7edeea3ba5268f5a7a0965d504147c6b701092f0ea3f0833799ee753e2059a535ca06590f91dd2416e4bd94a6e8ad51eea127a0607c617
+  languageName: node
+  linkType: hard
+
+"@types/trusted-types@npm:^2.0.2":
+  version: 2.0.7
+  resolution: "@types/trusted-types@npm:2.0.7"
+  checksum: 10c0/4c4855f10de7c6c135e0d32ce462419d8abbbc33713b31d294596c0cc34ae1fa6112a2f9da729c8f7a20707782b0d69da3b1f8df6645b0366d08825ca1522e0c
   languageName: node
   linkType: hard
 
@@ -2163,6 +2089,95 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@ui5/webcomponents-base@npm:2.29.0, @ui5/webcomponents-base@npm:^2.28.0":
+  version: 2.29.0
+  resolution: "@ui5/webcomponents-base@npm:2.29.0"
+  dependencies:
+    "@lit-labs/ssr-dom-shim": "npm:^1.1.2"
+    lit-html: "npm:^2.0.1"
+  peerDependencies:
+    react: ">=18"
+  peerDependenciesMeta:
+    react:
+      optional: true
+  checksum: 10c0/f991f013f73fad42f8dac533c7ee3a3c99d9198bc8d74857134af1f411281a2e68e45c3347f4c1f69ab63ae6cbdfd03faa12b5fbcfbb50be77081950f6680080
+  languageName: node
+  linkType: hard
+
+"@ui5/webcomponents-fiori@npm:^2.28.0":
+  version: 2.29.0
+  resolution: "@ui5/webcomponents-fiori@npm:2.29.0"
+  dependencies:
+    "@ui5/webcomponents": "npm:2.29.0"
+    "@ui5/webcomponents-base": "npm:2.29.0"
+    "@ui5/webcomponents-icons": "npm:2.29.0"
+    "@ui5/webcomponents-theming": "npm:2.29.0"
+    "@zxing/library": "npm:^0.21.3"
+  checksum: 10c0/c028a3620c86b11636f2e1ff9a3aba6d6a947003900583caed67f895c2481095f607a2e7ee5ced31f7cd9181d38faf95d55877117d62c6650a2441e2e6e5bfcc
+  languageName: node
+  linkType: hard
+
+"@ui5/webcomponents-icons-business-suite@npm:2.29.0":
+  version: 2.29.0
+  resolution: "@ui5/webcomponents-icons-business-suite@npm:2.29.0"
+  dependencies:
+    "@ui5/webcomponents-base": "npm:2.29.0"
+  checksum: 10c0/91fbed193e3c95569e7d8f603891bf83ea22951f4f51c77cf5b570df8b97846b42b3a6e38776a89a4a106205d5b0c91aec97ee609dd0ef7e61797820d106879f
+  languageName: node
+  linkType: hard
+
+"@ui5/webcomponents-icons-tnt@npm:2.29.0":
+  version: 2.29.0
+  resolution: "@ui5/webcomponents-icons-tnt@npm:2.29.0"
+  dependencies:
+    "@ui5/webcomponents-base": "npm:2.29.0"
+  checksum: 10c0/a3e3bd38c3d4d327b0fd5e3faf32701897363590b18be84348044e802233c16ab8275759ecc36956aafe645df3f7c91fc40e90eea50c23de32dbe40dee1ce39b
+  languageName: node
+  linkType: hard
+
+"@ui5/webcomponents-icons@npm:2.29.0, @ui5/webcomponents-icons@npm:^2.28.0":
+  version: 2.29.0
+  resolution: "@ui5/webcomponents-icons@npm:2.29.0"
+  dependencies:
+    "@ui5/webcomponents-base": "npm:2.29.0"
+  checksum: 10c0/73f105eb76c300e4d8efb4d15c0505b844ea3729a0025d639359a09cb8d2b5ec1f86db343642b283633c8d2eb6c722e8d7a9d65deae8a126a9a7da8eee5329d2
+  languageName: node
+  linkType: hard
+
+"@ui5/webcomponents-localization@npm:2.29.0":
+  version: 2.29.0
+  resolution: "@ui5/webcomponents-localization@npm:2.29.0"
+  dependencies:
+    "@types/openui5": "npm:^1.151.0"
+    "@ui5/webcomponents-base": "npm:2.29.0"
+  checksum: 10c0/6a29eab6f26ba2dd724a20e92c7173b5ac7d8c9c55c51d2bed4aefb29622bddd1a86ce9439f0c7e9eaa78790db486bc8d6f89c219d28f45bdfb597c4f1a60f2d
+  languageName: node
+  linkType: hard
+
+"@ui5/webcomponents-theming@npm:2.29.0":
+  version: 2.29.0
+  resolution: "@ui5/webcomponents-theming@npm:2.29.0"
+  dependencies:
+    "@sap-theming/theming-base-content": "npm:11.36.4"
+    "@ui5/webcomponents-base": "npm:2.29.0"
+  checksum: 10c0/6ab46d1579c2e89037cb65b6135c1d7e22d46f9fe1fb9a298ef3c9eaa1391b1a3352b2b3234d7fd054e2bf4b885881ddfdfb0291e6ecee0b56bead1b4894981d
+  languageName: node
+  linkType: hard
+
+"@ui5/webcomponents@npm:2.29.0, @ui5/webcomponents@npm:^2.28.0":
+  version: 2.29.0
+  resolution: "@ui5/webcomponents@npm:2.29.0"
+  dependencies:
+    "@ui5/webcomponents-base": "npm:2.29.0"
+    "@ui5/webcomponents-icons": "npm:2.29.0"
+    "@ui5/webcomponents-icons-business-suite": "npm:2.29.0"
+    "@ui5/webcomponents-icons-tnt": "npm:2.29.0"
+    "@ui5/webcomponents-localization": "npm:2.29.0"
+    "@ui5/webcomponents-theming": "npm:2.29.0"
+  checksum: 10c0/3166ef34db32e631b4de0fc75c1dd3b301f427f37b856dee08e1bd678441c1a3d09347bae3b5ccd6cf7972b8c6e6dde592e6da2658a137c20836aa5de49046b8
+  languageName: node
+  linkType: hard
+
 "@ungap/structured-clone@npm:^1.2.0":
   version: 1.2.0
   resolution: "@ungap/structured-clone@npm:1.2.0"
@@ -2273,6 +2288,26 @@ __metadata:
     convert-source-map: "npm:^2.0.0"
     tinyrainbow: "npm:^3.1.0"
   checksum: 10c0/a2c1ddc64333458c3e031465c1ee0440a7660fd1b298c54ccbf865ef1e5cf3ebdd6c5c75a5ea235d8a672498b394e7121f992b096f021f45014ab25e9abd1b52
+  languageName: node
+  linkType: hard
+
+"@zxing/library@npm:^0.21.3":
+  version: 0.21.3
+  resolution: "@zxing/library@npm:0.21.3"
+  dependencies:
+    "@zxing/text-encoding": "npm:~0.9.0"
+    ts-custom-error: "npm:^3.2.1"
+  dependenciesMeta:
+    "@zxing/text-encoding":
+      optional: true
+  checksum: 10c0/c6b33998847ad2fda0bce2f07f5b625e33e9dd98f84818ceb976b1193936b69b38ac3120418cca24b38441c711cfd21208b50851967bf8f301567e7f70197268
+  languageName: node
+  linkType: hard
+
+"@zxing/text-encoding@npm:~0.9.0":
+  version: 0.9.0
+  resolution: "@zxing/text-encoding@npm:0.9.0"
+  checksum: 10c0/d15bff181d46c2ab709e7242801a8d40408aa8c19b44462e5f60e766bf59105b44957914ab6baab60d10d466a5e965f21fe890c67dfdb7d5c7f940df457b4d0d
   languageName: node
   linkType: hard
 
@@ -2392,10 +2427,6 @@ __metadata:
     "@poppanator/sveltekit-svg": "npm:^5.0.0"
     "@popperjs/core": "npm:^2.11.8"
     "@sqltools/formatter": "npm:^1.2.2"
-    "@svar-ui/svelte-core": "npm:^2.6.0"
-    "@svar-ui/svelte-grid": "npm:^2.6.0"
-    "@svar-ui/svelte-menu": "npm:^2.6.0"
-    "@svar-ui/svelte-toolbar": "npm:^2.6.0"
     "@sveltejs/adapter-static": "npm:^4.0.0"
     "@sveltejs/kit": "npm:^3.1.1"
     "@sveltejs/vite-plugin-svelte": "npm:^7.0.0"
@@ -2411,6 +2442,10 @@ __metadata:
     "@types/node": "npm:^22"
     "@typescript-eslint/eslint-plugin": "npm:^5.60.1"
     "@typescript-eslint/parser": "npm:^5.60.1"
+    "@ui5/webcomponents": "npm:^2.28.0"
+    "@ui5/webcomponents-base": "npm:^2.28.0"
+    "@ui5/webcomponents-fiori": "npm:^2.28.0"
+    "@ui5/webcomponents-icons": "npm:^2.28.0"
     "@vitest/coverage-v8": "npm:4.1.11"
     bootstrap: "npm:^5.3.8"
     bootstrap-icons: "npm:^1.13.1"
@@ -6089,6 +6124,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"lit-html@npm:^2.0.1":
+  version: 2.8.0
+  resolution: "lit-html@npm:2.8.0"
+  dependencies:
+    "@types/trusted-types": "npm:^2.0.2"
+  checksum: 10c0/90057dee050803823ac884c1355b0213ab8c05fbe2ec63943c694b61aade5d36272068f3925f45a312835e504f9c9784738ef797009f0a756a750351eafb52d5
+  languageName: node
+  linkType: hard
+
 "locate-character@npm:^3.0.0":
   version: 3.0.0
   resolution: "locate-character@npm:3.0.0"
@@ -8159,6 +8203,13 @@ __metadata:
   version: 1.1.0
   resolution: "treeify@npm:1.1.0"
   checksum: 10c0/2f0dea9e89328b8a42296a3963d341ab19897a05b723d6b0bced6b28701a340d2a7b03241aef807844198e46009aaf3755139274eb082cfce6fdc1935cbd69dd
+  languageName: node
+  linkType: hard
+
+"ts-custom-error@npm:^3.2.1":
+  version: 3.3.1
+  resolution: "ts-custom-error@npm:3.3.1"
+  checksum: 10c0/67cc807d03406d7eeb2b908408d455d253cc43b480d669e2e3ea028b9aaa2c78ad1b392425b86368bbbc3c43a15e4abe304312d87ed845091646ec1937bab982
   languageName: node
   linkType: hard
 

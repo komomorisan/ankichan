@@ -20,17 +20,15 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 
 <style lang="scss">
     .error-box {
-        background-color: var(--canvas-elevated, var(--window-bg));
+        background-color: var(--window-bg);
         border: 1px solid var(--error-fg);
         color: var(--fg);
-        padding: 1.5rem;
-        border-radius: var(--border-radius-medium, 16px);
-        max-width: 420px;
-        margin: 1.5rem auto;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        max-width: 400px;
+        margin: 1rem auto;
         text-align: center;
-        box-shadow:
-            0 2px 6px rgba(0, 0, 0, 0.06),
-            0 10px 28px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 0 6px rgba(0, 0, 0, 0.15);
     }
     .error-text {
         color: var(--error-fg);

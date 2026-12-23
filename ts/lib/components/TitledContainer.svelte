@@ -40,17 +40,13 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         width: 100%;
         background: var(--canvas-elevated);
         border: 1px solid var(--border-subtle);
-        border-radius: var(--border-radius-medium, 16px);
+        border-radius: var(--border-radius-medium, 10px);
 
         &.light {
-            box-shadow:
-                0 1px 2px rgba(0, 0, 0, 0.04),
-                0 4px 16px rgba(0, 0, 0, 0.06);
+            @include elevation(3);
         }
         &.dark {
-            box-shadow:
-                0 1px 2px rgba(0, 0, 0, 0.25),
-                0 6px 20px rgba(0, 0, 0, 0.28);
+            @include elevation(4);
         }
 
         padding: 1rem 1.75rem 0.75rem 1.25rem;
@@ -60,8 +56,8 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         page-break-inside: avoid;
     }
     h1 {
-        border-bottom: 1px solid var(--border-subtle);
-        padding-bottom: 0.35em;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0.25em;
     }
     .help-badge {
         right: 0;
