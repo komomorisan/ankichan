@@ -104,6 +104,12 @@ jobs:
             ./ninja sveltekit
           fi
 
+      - name: Smoke-test frontend routes in a browser
+        if: inputs['build-desktop'] == true
+        run: |
+          npx playwright install chromium
+          node desktop/scripts/smoke-routes.mjs /deck-browser
+
       - name: Build ankichan-desktop macOS bundle
         if: inputs['build-desktop'] == true
         run: |
