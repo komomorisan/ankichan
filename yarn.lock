@@ -5,29 +5,6 @@ __metadata:
   version: 8
   cacheKey: 10c0
 
-"@awesome.me/webawesome@npm:^3.15.0":
-  version: 3.16.0
-  resolution: "@awesome.me/webawesome@npm:3.16.0"
-  dependencies:
-    "@ctrl/tinycolor": "npm:4.1.0"
-    "@floating-ui/dom": "npm:^1.6.13"
-    "@konnorr/qr-creator": "npm:^1.0.1"
-    "@lit-labs/ssr": "npm:^4.1.0"
-    "@lit-labs/ssr-client": "npm:^1.1.8"
-    "@lit/context": "npm:^1.1.6"
-    "@lit/react": "npm:^1.0.8"
-    "@shoelace-style/animations": "npm:^1.2.0"
-    "@shoelace-style/localize": "npm:^3.2.3"
-    colorthief: "npm:^3.5.0"
-    composed-offset-position: "npm:^0.0.6"
-    lit: "npm:^3.2.1"
-    marked: "npm:^11.2.0"
-    microlighter: "npm:^2.2.0"
-    nanoid: "npm:^5.1.5"
-  checksum: 10c0/9bad2cad8030ea32d4ff641f8eb547c1597f98214439273c66ab1e80e7734ee4bd464d266a8626b5cf5ce53e5f6c1b70709916978ca0bcec3cfa2ecdddab2d3d
-  languageName: node
-  linkType: hard
-
 "@babel/helper-string-parser@npm:^7.29.11":
   version: 7.29.11
   resolution: "@babel/helper-string-parser@npm:7.29.11"
@@ -188,13 +165,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ctrl/tinycolor@npm:4.1.0":
-  version: 4.1.0
-  resolution: "@ctrl/tinycolor@npm:4.1.0"
-  checksum: 10c0/813dd960366df057006a1b93d7403ec7a48db1e79bec846d38fab15a1e0f37efd3ab96b0c780a14867ddc1f4c5a473e403c5c88e96d212c544ad934411e5307f
-  languageName: node
-  linkType: hard
-
 "@dprint/android-arm64@npm:0.56.0":
   version: 0.56.0
   resolution: "@dprint/android-arm64@npm:0.56.0"
@@ -310,12 +280,40 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@emnapi/core@npm:^1.11.3":
+  version: 1.11.3
+  resolution: "@emnapi/core@npm:1.11.3"
+  dependencies:
+    "@emnapi/wasi-threads": "npm:1.2.3"
+    tslib: "npm:^2.4.0"
+  checksum: 10c0/4ca08d349a82d5d2887ccc9e12df630877b0412ddcd59b9faee61e3c3947ccead27a18257a18bfe17abdf2b0709857808ad75d423ac49edd50c32fb140a7ed6e
+  languageName: node
+  linkType: hard
+
 "@emnapi/runtime@npm:2.0.0-beta.2":
   version: 2.0.0-beta.2
   resolution: "@emnapi/runtime@npm:2.0.0-beta.2"
   dependencies:
     tslib: "npm:^2.4.0"
   checksum: 10c0/d50727fb82133a273569aec52a0b30bf6483eb081d88c16a8bf19860b2214e24cec8e19cdea150601e098c2e695bd1e3b34569b828ae956ca71cb67580e63f9b
+  languageName: node
+  linkType: hard
+
+"@emnapi/runtime@npm:^1.11.3":
+  version: 1.11.3
+  resolution: "@emnapi/runtime@npm:1.11.3"
+  dependencies:
+    tslib: "npm:^2.4.0"
+  checksum: 10c0/a00f1020fefb9d4145c367f93a9fddb383a00da8ffd7871e20b19659890379b83aeecb9f84d7d0eda5456343f4a09eb05b0acb5153b0d3d889539dedb1ed87c3
+  languageName: node
+  linkType: hard
+
+"@emnapi/wasi-threads@npm:1.2.3, @emnapi/wasi-threads@npm:^1.2.3":
+  version: 1.2.3
+  resolution: "@emnapi/wasi-threads@npm:1.2.3"
+  dependencies:
+    tslib: "npm:^2.4.0"
+  checksum: 10c0/5aed84bc5dbe867973b20406ca1ed95661a4892ecaef80378fdf2d37424b3f7b9c428df8a3e1d82b783a3345a530032bf049e699e1f113ea52203c3e9b4e6ce5
   languageName: node
   linkType: hard
 
@@ -743,7 +741,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@floating-ui/dom@npm:^1.6.13, @floating-ui/dom@npm:^1.8.0":
+"@floating-ui/dom@npm:^1.7.6, @floating-ui/dom@npm:^1.8.0":
   version: 1.8.0
   resolution: "@floating-ui/dom@npm:1.8.0"
   dependencies:
@@ -789,6 +787,15 @@ __metadata:
   version: 2.0.3
   resolution: "@humanwhocodes/object-schema@npm:2.0.3"
   checksum: 10c0/80520eabbfc2d32fe195a93557cef50dfe8c8905de447f022675aaf66abc33ae54098f5ea78548d925aa671cd4ab7c7daa5ad704fe42358c9b5e7db60f80696c
+  languageName: node
+  linkType: hard
+
+"@internationalized/date@npm:3.12.4":
+  version: 3.12.4
+  resolution: "@internationalized/date@npm:3.12.4"
+  dependencies:
+    "@swc/helpers": "npm:^0.5.0"
+  checksum: 10c0/150ea8543cf8ac215a076138aaf86e845c26469ea49734e11cdae19d21a8e03f3824a622f9422211540c281feda5ccf6edfd30d98e89cd15c1c305aa1101e9c8
   languageName: node
   linkType: hard
 
@@ -885,78 +892,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@konnorr/qr-creator@npm:^1.0.1":
-  version: 1.1.0
-  resolution: "@konnorr/qr-creator@npm:1.1.0"
-  checksum: 10c0/4262241085ed45b27b6694856502aa21464b1603d2f9ee5b5cb114a1c9b15743d31505a17b1eb03999f50cfb4a82e2f3ca84838348a10be23ce9c71e3e96b201
-  languageName: node
-  linkType: hard
-
-"@lit-labs/ssr-client@npm:^1.1.7, @lit-labs/ssr-client@npm:^1.1.8":
-  version: 1.1.8
-  resolution: "@lit-labs/ssr-client@npm:1.1.8"
-  dependencies:
-    "@lit/reactive-element": "npm:^2.0.4"
-    lit: "npm:^3.1.2"
-    lit-html: "npm:^3.1.2"
-  checksum: 10c0/88e61d3202a4b7023d8f834bd0ac38e659f383446565e1047b48f6ea31238a324d68d2ac871a118c1242470052496c239954d1ccf777d933e2a9c86bcd2a226c
-  languageName: node
-  linkType: hard
-
-"@lit-labs/ssr-dom-shim@npm:^1.5.0, @lit-labs/ssr-dom-shim@npm:^1.6.0":
-  version: 1.6.0
-  resolution: "@lit-labs/ssr-dom-shim@npm:1.6.0"
-  checksum: 10c0/deffcfd765d268820beef600a1c1cf9d3cf1a5cb4bbe7e80843796ff33d1a122f4e5651ef4a44b33d36e5fa6538e6ee87a95b9d40b4a26cabf3c35b45194c87a
-  languageName: node
-  linkType: hard
-
-"@lit-labs/ssr@npm:^4.1.0":
-  version: 4.1.0
-  resolution: "@lit-labs/ssr@npm:4.1.0"
-  dependencies:
-    "@lit-labs/ssr-client": "npm:^1.1.7"
-    "@lit-labs/ssr-dom-shim": "npm:^1.6.0"
-    "@lit/reactive-element": "npm:^2.0.4"
-    "@parse5/tools": "npm:^0.3.0"
-    enhanced-resolve: "npm:^5.10.0"
-    lit: "npm:^3.1.2"
-    lit-element: "npm:^4.0.4"
-    lit-html: "npm:^3.1.2"
-    node-fetch: "npm:^3.2.8"
-    parse5: "npm:^7.1.1"
+"@lucide/svelte@npm:^1.0.0":
+  version: 1.93.0
+  resolution: "@lucide/svelte@npm:1.93.0"
   peerDependencies:
-    "@types/node": ">=20.0.0 <25.0.0"
-  peerDependenciesMeta:
-    "@types/node":
-      optional: true
-  checksum: 10c0/953ee81ae9782c806c4adf971c86389cfb8bc432f2b5a6a2a4e4ef7cdfccf02191c746beb0eecd719e87431117f577a313b031f33dc620269198e8bf5cb2f2a1
-  languageName: node
-  linkType: hard
-
-"@lit/context@npm:^1.1.6":
-  version: 1.1.6
-  resolution: "@lit/context@npm:1.1.6"
-  dependencies:
-    "@lit/reactive-element": "npm:^1.6.2 || ^2.1.0"
-  checksum: 10c0/203f761eda19c8b37d77f01d9a0148535c5b28c47b76e28b321cb6e5ed0546c45332512e68b1647ce92ca67690d8c66de31972ec115410b080d69fa25a5d86f3
-  languageName: node
-  linkType: hard
-
-"@lit/react@npm:^1.0.8":
-  version: 1.0.8
-  resolution: "@lit/react@npm:1.0.8"
-  peerDependencies:
-    "@types/react": 17 || 18 || 19
-  checksum: 10c0/18bf3eb6584fa989e0ad40988b349a4401da1cecd5bf1c6edfc1c5caed80037852a4ebe5685b04941e5b28ccf93e740676dae32773d7ae44b1479b96538392b1
-  languageName: node
-  linkType: hard
-
-"@lit/reactive-element@npm:^1.6.2 || ^2.1.0, @lit/reactive-element@npm:^2.0.4, @lit/reactive-element@npm:^2.1.0":
-  version: 2.1.2
-  resolution: "@lit/reactive-element@npm:2.1.2"
-  dependencies:
-    "@lit-labs/ssr-dom-shim": "npm:^1.5.0"
-  checksum: 10c0/557069ce6ebbbafb1140e1e0a25ce73d3501bf455cda231d42bb131baa9065c54b6b7ca1655507eede397decd7ddde16c84192cb72a07d4edf41d54e07725933
+    svelte: ^5
+  checksum: 10c0/d0ee8d5225468403cde92f554e85bcd7dbe08ed3ba892b0aa74984e58cf607c1f196f70e550d3f50a11591dd06b2effb2c0c5a4e3cd963f097db8bb2b9ce63f9
   languageName: node
   linkType: hard
 
@@ -990,6 +931,18 @@ __metadata:
     "@emnapi/core": ^1.7.1 || 2.0.0-beta.2
     "@emnapi/runtime": ^1.7.1 || 2.0.0-beta.2
   checksum: 10c0/8fd47200ba18df97149dceb194d405cf1110c785f00c774746b8e6413c892c1cc3c3af41ebc6efee33b235e9f67b18ccc8c0fc35dfcd9c2f0567e5e782dac47e
+  languageName: node
+  linkType: hard
+
+"@napi-rs/wasm-runtime@npm:^1.2.2":
+  version: 1.3.0
+  resolution: "@napi-rs/wasm-runtime@npm:1.3.0"
+  dependencies:
+    "@tybys/wasm-util": "npm:^0.10.3"
+  peerDependencies:
+    "@emnapi/core": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
+    "@emnapi/runtime": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
+  checksum: 10c0/5b8472b42d289ef7a74e8092a6fb071ad593f10b19a1ee6072f8c4badb55d0ea471fcafab25a1bf645e6e6448c716ccb733e80527e560673299cb28ce514e69c
   languageName: node
   linkType: hard
 
@@ -1189,15 +1142,6 @@ __metadata:
     "@parcel/watcher-win32-x64":
       optional: true
   checksum: 10c0/33b7112094b9eb46c234d824953967435b628d3d93a0553255e9910829b84cab3da870153c3a870c31db186dc58f3b2db81382fcaee3451438aeec4d786a6211
-  languageName: node
-  linkType: hard
-
-"@parse5/tools@npm:^0.3.0":
-  version: 0.3.0
-  resolution: "@parse5/tools@npm:0.3.0"
-  dependencies:
-    parse5: "npm:^7.0.0"
-  checksum: 10c0/2bee032a2567e15cf8d403db386644f430c6ee3ea8300f7f386502ea6d0e74adbc0f60c6a825fd0f657027e2b0f20e52ad973ad875892b4dad0e50f1332c9179
   languageName: node
   linkType: hard
 
@@ -1497,17 +1441,61 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@shoelace-style/animations@npm:^1.2.0":
-  version: 1.2.0
-  resolution: "@shoelace-style/animations@npm:1.2.0"
-  checksum: 10c0/e334e8d121610a5877b93e16668ff9de7aea1d09a4a2adcaad2e32625c74d7f3a9a6f8ad03ffe03bd4f85fb2f71c8180982f98ce3b213e33dbbda00a1945c8a8
+"@skeletonlabs/skeleton-common@npm:5.0.7":
+  version: 5.0.7
+  resolution: "@skeletonlabs/skeleton-common@npm:5.0.7"
+  checksum: 10c0/c6a1c09bf7ee5b0606f2782f0d4fe3fac3426adf81845d0302ec97c6e1710bc85328193a353a2640c2f817e062874ca9dcb0bd6815ea070ff5eb3c7e582c4bc9
   languageName: node
   linkType: hard
 
-"@shoelace-style/localize@npm:^3.2.3":
-  version: 3.2.3
-  resolution: "@shoelace-style/localize@npm:3.2.3"
-  checksum: 10c0/ede99cde7e2fc4dad1ade6f880d4a565f4d3f23205fc35db602d74dcb55415b9d61c59b96e0a4476a7ebb415c0bb4d7ae0b5f84390a244485284a0bdde270762
+"@skeletonlabs/skeleton-svelte@npm:^5.0.0":
+  version: 5.0.7
+  resolution: "@skeletonlabs/skeleton-svelte@npm:5.0.7"
+  dependencies:
+    "@internationalized/date": "npm:3.12.4"
+    "@skeletonlabs/skeleton-common": "npm:5.0.7"
+    "@zag-js/accordion": "npm:1.49.0"
+    "@zag-js/avatar": "npm:1.49.0"
+    "@zag-js/carousel": "npm:1.49.0"
+    "@zag-js/collapsible": "npm:1.49.0"
+    "@zag-js/collection": "npm:1.49.0"
+    "@zag-js/combobox": "npm:1.49.0"
+    "@zag-js/date-picker": "npm:1.49.0"
+    "@zag-js/dialog": "npm:1.49.0"
+    "@zag-js/file-upload": "npm:1.49.0"
+    "@zag-js/floating-panel": "npm:1.49.0"
+    "@zag-js/i18n-utils": "npm:1.49.0"
+    "@zag-js/listbox": "npm:1.49.0"
+    "@zag-js/marquee": "npm:1.49.0"
+    "@zag-js/menu": "npm:1.49.0"
+    "@zag-js/pagination": "npm:1.49.0"
+    "@zag-js/popover": "npm:1.49.0"
+    "@zag-js/progress": "npm:1.49.0"
+    "@zag-js/qr-code": "npm:1.49.0"
+    "@zag-js/radio-group": "npm:1.49.0"
+    "@zag-js/rating-group": "npm:1.49.0"
+    "@zag-js/slider": "npm:1.49.0"
+    "@zag-js/steps": "npm:1.49.0"
+    "@zag-js/svelte": "npm:1.49.0"
+    "@zag-js/switch": "npm:1.49.0"
+    "@zag-js/tabs": "npm:1.49.0"
+    "@zag-js/tags-input": "npm:1.49.0"
+    "@zag-js/toast": "npm:1.49.0"
+    "@zag-js/toggle-group": "npm:1.49.0"
+    "@zag-js/tooltip": "npm:1.49.0"
+    "@zag-js/tree-view": "npm:1.49.0"
+  peerDependencies:
+    svelte: ^5.40.0
+  checksum: 10c0/86ba33bf85b8fcb46bae325ca4bd5c9701899af37b52665db2fc70b1782748c40ef0841103a923528fd847bcb7c3be574adb0519e9bba2bf77ca9ea833bccfcc
+  languageName: node
+  linkType: hard
+
+"@skeletonlabs/skeleton@npm:^5.0.0":
+  version: 5.0.7
+  resolution: "@skeletonlabs/skeleton@npm:5.0.7"
+  peerDependencies:
+    tailwindcss: ^4.0.0
+  checksum: 10c0/053192e6115ad084ca09568f3b12cce24c2eb61411433b2126788cd21770d95cd3eaadad6be75b626431a5e09a37956a64be3e216c08d42e1921ab120d639cab
   languageName: node
   linkType: hard
 
@@ -1591,6 +1579,177 @@ __metadata:
     svelte: ^5.46.4
     vite: ^8.0.0-beta.7 || ^8.0.0
   checksum: 10c0/bdc2476fdf27d6f4fc54acf8df3b7f59d76b086c4696dd3d7c6bebab9ea2fd2b5a3084e83f635221d8f4a02b0040d714ab9755af863dae31508e4dac5315d03b
+  languageName: node
+  linkType: hard
+
+"@swc/helpers@npm:^0.5.0":
+  version: 0.5.24
+  resolution: "@swc/helpers@npm:0.5.24"
+  checksum: 10c0/f982741dae2aa3bf0aad07d547d57bfca31beb2dae34c0008317c08ddf4e0e61fc6778d78b5e0f675e8be9a66520254aedadba75aede0953d720208b9b25e76c
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/node@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/node@npm:4.3.5"
+  dependencies:
+    "@jridgewell/remapping": "npm:^2.3.5"
+    enhanced-resolve: "npm:^5.24.5"
+    jiti: "npm:^2.7.0"
+    lightningcss: "npm:1.33.0"
+    magic-string: "npm:^1.1.0"
+    source-map-js: "npm:^1.2.1"
+    tailwindcss: "npm:4.3.5"
+  checksum: 10c0/f5c53a990c9b7c7c79cc65a1d005493df59e34491a277c39dcfddc3654393070d1cd7b0eca4e87d8abdc1c8e5701fba1b2991e8d9af34dbd6cbfdd09f0eea4a4
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-android-arm64@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-android-arm64@npm:4.3.5"
+  conditions: os=android & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-darwin-arm64@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-darwin-arm64@npm:4.3.5"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-darwin-x64@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-darwin-x64@npm:4.3.5"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-freebsd-x64@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-freebsd-x64@npm:4.3.5"
+  conditions: os=freebsd & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-arm-gnueabihf@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-arm-gnueabihf@npm:4.3.5"
+  conditions: os=linux & cpu=arm
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-arm64-gnu@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-arm64-gnu@npm:4.3.5"
+  conditions: os=linux & cpu=arm64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-arm64-musl@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-arm64-musl@npm:4.3.5"
+  conditions: os=linux & cpu=arm64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-x64-gnu@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-x64-gnu@npm:4.3.5"
+  conditions: os=linux & cpu=x64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-x64-musl@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-x64-musl@npm:4.3.5"
+  conditions: os=linux & cpu=x64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-wasm32-wasi@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-wasm32-wasi@npm:4.3.5"
+  dependencies:
+    "@emnapi/core": "npm:^1.11.3"
+    "@emnapi/runtime": "npm:^1.11.3"
+    "@emnapi/wasi-threads": "npm:^1.2.3"
+    "@napi-rs/wasm-runtime": "npm:^1.2.2"
+    "@tybys/wasm-util": "npm:^0.10.3"
+    tslib: "npm:^2.8.1"
+  checksum: 10c0/2665ca791752e436ba6062665633b9d17b7072bfeabf44bc717a7f6d15680af1aa26dc9c39ddda825af07acb733ad96f05eadb88576fa77a2ea6901b05d00d5a
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-win32-arm64-msvc@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-win32-arm64-msvc@npm:4.3.5"
+  conditions: os=win32 & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-win32-x64-msvc@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-win32-x64-msvc@npm:4.3.5"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide@npm:4.3.5"
+  dependencies:
+    "@tailwindcss/oxide-android-arm64": "npm:4.3.5"
+    "@tailwindcss/oxide-darwin-arm64": "npm:4.3.5"
+    "@tailwindcss/oxide-darwin-x64": "npm:4.3.5"
+    "@tailwindcss/oxide-freebsd-x64": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-arm-gnueabihf": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-arm64-gnu": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-arm64-musl": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-x64-gnu": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-x64-musl": "npm:4.3.5"
+    "@tailwindcss/oxide-wasm32-wasi": "npm:4.3.5"
+    "@tailwindcss/oxide-win32-arm64-msvc": "npm:4.3.5"
+    "@tailwindcss/oxide-win32-x64-msvc": "npm:4.3.5"
+  dependenciesMeta:
+    "@tailwindcss/oxide-android-arm64":
+      optional: true
+    "@tailwindcss/oxide-darwin-arm64":
+      optional: true
+    "@tailwindcss/oxide-darwin-x64":
+      optional: true
+    "@tailwindcss/oxide-freebsd-x64":
+      optional: true
+    "@tailwindcss/oxide-linux-arm-gnueabihf":
+      optional: true
+    "@tailwindcss/oxide-linux-arm64-gnu":
+      optional: true
+    "@tailwindcss/oxide-linux-arm64-musl":
+      optional: true
+    "@tailwindcss/oxide-linux-x64-gnu":
+      optional: true
+    "@tailwindcss/oxide-linux-x64-musl":
+      optional: true
+    "@tailwindcss/oxide-wasm32-wasi":
+      optional: true
+    "@tailwindcss/oxide-win32-arm64-msvc":
+      optional: true
+    "@tailwindcss/oxide-win32-x64-msvc":
+      optional: true
+  checksum: 10c0/eda2c7787fe4e4226656cd8c4800662cc47ab431f9c0ecd85dc11bdd0301aab6f4ddb8c4d5a81d3b2c0ae80d50f67db66deb5d68e2fb0bd556c337a03f6c56a1
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/vite@npm:^4.0.0":
+  version: 4.3.5
+  resolution: "@tailwindcss/vite@npm:4.3.5"
+  dependencies:
+    "@tailwindcss/node": "npm:4.3.5"
+    "@tailwindcss/oxide": "npm:4.3.5"
+    tailwindcss: "npm:4.3.5"
+  peerDependencies:
+    vite: ^5.2.0 || ^6 || ^7 || ^8
+  checksum: 10c0/620c1087da9bc7a27f0b4771c626674f9f22c50d89d064f925072d5cc0721763236b5f5125beb7b815bc0ed58c788920d40e738320beb4c856041a31ddafb032
   languageName: node
   linkType: hard
 
@@ -2038,13 +2197,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/trusted-types@npm:^2.0.2":
-  version: 2.0.7
-  resolution: "@types/trusted-types@npm:2.0.7"
-  checksum: 10c0/4c4855f10de7c6c135e0d32ce462419d8abbbc33713b31d294596c0cc34ae1fa6112a2f9da729c8f7a20707782b0d69da3b1f8df6645b0366d08825ca1522e0c
-  languageName: node
-  linkType: hard
-
 "@typescript-eslint/eslint-plugin@npm:^5.60.1":
   version: 5.62.0
   resolution: "@typescript-eslint/eslint-plugin@npm:5.62.0"
@@ -2290,6 +2442,589 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@zag-js/accordion@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/accordion@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/93d3b1703ec9f81a98e5dc69036d75720944d2293f0c5abb864c68c951c58f9d3c0627ac898a43ca5fd54958d1d9b3efe71fd0a81ca3291dead48946cda91fb2
+  languageName: node
+  linkType: hard
+
+"@zag-js/anatomy@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/anatomy@npm:1.49.0"
+  checksum: 10c0/c029f6a18503748fcd9349c6ebce82330eb16c9a7b53ec9961c4599ea4e994231da35b58392d835ee6761960a172471c8e408c23df9e84b24bfa3b365ff90718
+  languageName: node
+  linkType: hard
+
+"@zag-js/aria-hidden@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/aria-hidden@npm:1.49.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.49.0"
+  checksum: 10c0/3adc16cb95423c0a896701b7d45c3d86f2110151a2fc22600e3a7bae935527735d3c31ff983eef878b7c396197ccc052091d4691ace7e10a38f78be8dff3f0fd
+  languageName: node
+  linkType: hard
+
+"@zag-js/auto-resize@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/auto-resize@npm:1.49.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.49.0"
+  checksum: 10c0/b3b8c4c3113ecba73f70fe6d59a0527bca1e7ed47bd828a373170b1180703f151fcaf6c7880a98d0a71324f67e7f80d2e93c14b0aca8d9837a7b3e585439ef40
+  languageName: node
+  linkType: hard
+
+"@zag-js/avatar@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/avatar@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/28361205d05e832a7abdeb22d533b46a55b142eed784bf86ba070f65fc27448a175802aa5acdf1b57894929f2a60edf67c18a74d034a941f75e137e6c435e88e
+  languageName: node
+  linkType: hard
+
+"@zag-js/carousel@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/carousel@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/scroll-snap": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/8d43d4aaa507d8ffc810363bde17486e3bc6231967781d6b668962e266eb6b672db4cf3c01462c801e50d1e279204107b2c3401f645c8fa353efe23844851188
+  languageName: node
+  linkType: hard
+
+"@zag-js/collapsible@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/collapsible@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/62d08a76a6017979d556f5fabd7bb8664d95b32c8a5a341ae168077ebba53e2c001b339cda85f9993f09996448ddf88895958e44ef93e86ce02a49dedb06d801
+  languageName: node
+  linkType: hard
+
+"@zag-js/collection@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/collection@npm:1.49.0"
+  dependencies:
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/3552b9715195071a92a341f607f470ea1d096feb4b3a076d7ca668e74cd8d0417bb2fd475008d8fc1cb4c074a28f44b76074256633c9e8aa6b9bcff19513a995
+  languageName: node
+  linkType: hard
+
+"@zag-js/combobox@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/combobox@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/collection": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dismissable": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/focus-visible": "npm:1.49.0"
+    "@zag-js/live-region": "npm:1.49.0"
+    "@zag-js/popper": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/209502570f028ace75c4a989eab8b656d305070c83fa6b534b7b4be46ae75967b1bdefe2f62cf8db3cf631762d367666b83fcd236041bb699f23348d014bd8fb
+  languageName: node
+  linkType: hard
+
+"@zag-js/core@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/core@npm:1.49.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/8e00fa6da51207ab373db2e3c6f4ce95acd06e53ba4ba7ae0df9ab3d9ffc3eb70346d3b0139c24085952bc85d38077ac14fa6d76bec224bf459de7496c589376
+  languageName: node
+  linkType: hard
+
+"@zag-js/date-picker@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/date-picker@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/date-utils": "npm:1.49.0"
+    "@zag-js/dismissable": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/live-region": "npm:1.49.0"
+    "@zag-js/popper": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  peerDependencies:
+    "@internationalized/date": ">=3.0.0"
+  checksum: 10c0/9a06c1698a2e38daf05e03ba9a2005342d2977949df68533f2bb4d72beb50139bb79e7c01269a9c3a1ada87c7585ae4f995a7861479e6bb112ac88f8c5537a88
+  languageName: node
+  linkType: hard
+
+"@zag-js/date-utils@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/date-utils@npm:1.49.0"
+  peerDependencies:
+    "@internationalized/date": ">=3.0.0"
+  checksum: 10c0/341d4299e1a07f95d28c78d68ea7ae94de60f4b9e15dcf22b07132700db9ea4791cb5ce59a2b095b95e616ea32a7905eb733bd192f5993ad0f6468fe25e39271
+  languageName: node
+  linkType: hard
+
+"@zag-js/dialog@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/dialog@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/aria-hidden": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dismissable": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/focus-trap": "npm:1.49.0"
+    "@zag-js/remove-scroll": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/4cb6943cd095147b66f38c54e0411d36e81826ca7c515e2acf92c9467ba5794fc176fc960af04d5448e98c73ff745d3f7b114886365aef4111e264e9ec6b992d
+  languageName: node
+  linkType: hard
+
+"@zag-js/dismissable@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/dismissable@npm:1.49.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/interact-outside": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/b8dd8282e5c67dcdc852b03be535c96a73c1f3ef99a2926d8153df5e939db309daf9061d2e21479dccc84394c2bcb8c9e7ab78a0e20d1d1b0edf5bb920c70287
+  languageName: node
+  linkType: hard
+
+"@zag-js/dom-query@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/dom-query@npm:1.49.0"
+  dependencies:
+    "@zag-js/types": "npm:1.49.0"
+  checksum: 10c0/2b0c5f25baa568e15cbca386269436e01283a082c1c7b139c552950f571b2d8e776109d8ca02cd0fd7b918d93fa6f07d0f40e93267e766c8b86aeee3e6970a15
+  languageName: node
+  linkType: hard
+
+"@zag-js/file-upload@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/file-upload@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/file-utils": "npm:1.49.0"
+    "@zag-js/i18n-utils": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/209392a7975b792fba66da4f2a9b74f5c24ffcb3dd7b0c9f773b213449849f1be4c0a92b71671fad3f802dbdd4474a64004ae49a6918c32ee127d876bf70bd03
+  languageName: node
+  linkType: hard
+
+"@zag-js/file-utils@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/file-utils@npm:1.49.0"
+  dependencies:
+    "@zag-js/i18n-utils": "npm:1.49.0"
+  checksum: 10c0/8ed4dfa9e14d0ba7fb0540d76c7c2db1305808b8524856dd3c485b4f5d6f977ce535ca01e32ab9c8019f0be76e20db07f50b38dc1f32dd50c190f75a3038cae4
+  languageName: node
+  linkType: hard
+
+"@zag-js/floating-panel@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/floating-panel@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/rect-utils": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/4518ec379847edc826e3e059f0622b9be67ad4f7caa8e1893c1f1cb7cfba062e4db9e7a4f77f7f3b5e9558923bbc5642742febeabbe1f299c4046e577ed89834
+  languageName: node
+  linkType: hard
+
+"@zag-js/focus-trap@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/focus-trap@npm:1.49.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.49.0"
+  checksum: 10c0/ecb1c0e4e1c3b4b220ad18d054b260ba2eee9f4a6ba66d60f8cdb5e0e910dfe2d24fbf296b6f41be38a65b061ea85421c213df5e3a02ccbdc1d299db5dd8bfff
+  languageName: node
+  linkType: hard
+
+"@zag-js/focus-visible@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/focus-visible@npm:1.49.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.49.0"
+  checksum: 10c0/e09d091ff79e94a04063d532c86ef4dfc445eb3c3d2b483bfa8869219ce86609f1018b6325f06a9d6e6e07abe2ade1e383480142af80fd36fd31a7576cdfe18c
+  languageName: node
+  linkType: hard
+
+"@zag-js/i18n-utils@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/i18n-utils@npm:1.49.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.49.0"
+  checksum: 10c0/d1f2aa2cb98b2a2667311ab0b91bb411e9a7eed7de683ef0fbd878a4628726de1cba1deafe2cb1e65995a3d53f7eb58b04dd1cb4ab0cfe3d2a6fd79cfc46b02f
+  languageName: node
+  linkType: hard
+
+"@zag-js/interact-outside@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/interact-outside@npm:1.49.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/8a2868897613fdf7958c0e0eb9e8dd0c1f159d8a97379468e34e8a3e694b432dc86a9f915195b86836b591fbd770e90f79724a64a99c1358f8b80797e3cba888
+  languageName: node
+  linkType: hard
+
+"@zag-js/listbox@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/listbox@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/collection": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/focus-visible": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/ab597b3c0c97f15c050d07c5961070d9dce37e34a8431a91e29c796c58bcbaf6045181aba6ad35ec06fc4bf0a884a7e26c3859c79604380f31ab37868442d13f
+  languageName: node
+  linkType: hard
+
+"@zag-js/live-region@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/live-region@npm:1.49.0"
+  checksum: 10c0/fa5aa06fbee89468b5f400e587654b2dff4d0916d69ba4e561e7d934097bbb7d0a28f6913000ce3e472e1b42244606b7e859fa6f0c48046aa6aa2e4ace0e951e
+  languageName: node
+  linkType: hard
+
+"@zag-js/marquee@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/marquee@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/73b3db63c4f5f2dcc3296f4e8818523752c4308ecf4f7ed57002a3efa9b62e9852cff6c1fa9de88da1d0e6960b7128ec9c1d8a5f1fe7c3117cda54b01ad94479
+  languageName: node
+  linkType: hard
+
+"@zag-js/menu@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/menu@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dismissable": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/focus-visible": "npm:1.49.0"
+    "@zag-js/popper": "npm:1.49.0"
+    "@zag-js/rect-utils": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/c3a9e5ac288b0defe0f67c43694bb7a0457bdf39f567394094cde139907e89a0d6ecc701dab8f584f96096d15f7f6c4ee7821352e206a649007a34c9c4361b95
+  languageName: node
+  linkType: hard
+
+"@zag-js/pagination@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/pagination@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/b4ccf4529a8f49db104eaef7c5bbf3f2b3bcd3c23ce0b9ab31427390022851d00923a91a2c1db8fc0cc42a1d49743bf3ce59c33d1d6cf8a401c1d755b5d48d7b
+  languageName: node
+  linkType: hard
+
+"@zag-js/popover@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/popover@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/aria-hidden": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dismissable": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/focus-trap": "npm:1.49.0"
+    "@zag-js/popper": "npm:1.49.0"
+    "@zag-js/remove-scroll": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/fb538d3261def3785e2a31ebabfdfceba629b73627162d3c6331fe8f6623e7be1e6fb04b7a53a23fc8dd21ff3ce7f41e519cf6003b51d314d973f94010dba5ef
+  languageName: node
+  linkType: hard
+
+"@zag-js/popper@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/popper@npm:1.49.0"
+  dependencies:
+    "@floating-ui/dom": "npm:^1.7.6"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/41714cacc052c1c2c4868dd0031feba6331dc411866d607987cf6465f6dfb601bb99f23407fd04ff8dbfedc989456084d8b9ab15419d7da3e3ac007dbf1beb47
+  languageName: node
+  linkType: hard
+
+"@zag-js/progress@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/progress@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/dffa7ecdf1e5346a73a1865394d8d2362240cf060ad3a43b574d0dba92d9aee5839b58bb8bc82673c9e9fd3df310522924ad209ecec39c71b2215020c18f7b04
+  languageName: node
+  linkType: hard
+
+"@zag-js/qr-code@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/qr-code@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+    proxy-memoize: "npm:3.0.1"
+    uqr: "npm:0.1.3"
+  checksum: 10c0/1480fd8fdf0bdde4c7a403b554c2296ffe4a737fb93b76a13b098e7b6e1f3256800ce7d86bfe44c604a089a792f889f034b3151e7cb568899cf5dc7464ae2ccc
+  languageName: node
+  linkType: hard
+
+"@zag-js/radio-group@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/radio-group@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/focus-visible": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/3e67b29c89e482c9d765b3079150e4e9e441a9315d6a9fbd98308c5a28d8fe5cf76475acf9fc18b46ed8f92799de22428fb75414b077bf8b3121a536c714c13e
+  languageName: node
+  linkType: hard
+
+"@zag-js/rating-group@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/rating-group@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/f7dc35fd932c1049fd96362b8404f4e3c6c1c1634be9dbb43bb1c2d8a879136b96c236f2769f28fb6dd5c637e0a9beb48c0046e15e464219d34020d8a9aa6e3f
+  languageName: node
+  linkType: hard
+
+"@zag-js/rect-utils@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/rect-utils@npm:1.49.0"
+  checksum: 10c0/401ad4113b9f2337bc22e80edaeef2cb6e34440ec720b62f1da4c14eca776cd27ae8f04e30b982e4de6ae1c66b5805aaa4fce7d4da107d72a2362e4a2d963595
+  languageName: node
+  linkType: hard
+
+"@zag-js/remove-scroll@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/remove-scroll@npm:1.49.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.49.0"
+  checksum: 10c0/7402b9beae727643dc1c8d08142e16f28891a3ce1d2c7f8e2c96c9484c164ab2bf15aee0b3524df8efc58cdfbbfd9fbeea891e8039801b3dd7377dd5a495a178
+  languageName: node
+  linkType: hard
+
+"@zag-js/scroll-snap@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/scroll-snap@npm:1.49.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.49.0"
+  checksum: 10c0/2cbec2f7778ae831f985c7f8fd72882dd928450e17f1fd0e6fb970a24f0522b38d81524fa5f762bed7e120a6779c9c980b7f4569f8e13f52604a84ad5fc64d69
+  languageName: node
+  linkType: hard
+
+"@zag-js/slider@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/slider@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/23e1c6061a84ba69f5da610a8070940ba9244dea575f3cc98f1a4883122f2e61e1a8e2419d62b3f504a247a2c45c95949423c8784b7944c50f1c000b8f12ac3c
+  languageName: node
+  linkType: hard
+
+"@zag-js/steps@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/steps@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/3031c85df2170d52598ffc089db7d16dfae7f5faf021b98460d7a77380b99fc2602c423139572d698e20ad8dbec499cddb3f37587dbcff479d0df2623ddc2a5a
+  languageName: node
+  linkType: hard
+
+"@zag-js/svelte@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/svelte@npm:1.49.0"
+  dependencies:
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  peerDependencies:
+    svelte: ">=5.29.0"
+  checksum: 10c0/bf3a9e2bfe8ca38eb131392e59bba8483c92d12772c0b42dbc456c07d81e7d9a7a8e05ecbcdfa46f38ca79647ad9fdf427d86aea27ebd83e60aa6f0a28ba1194
+  languageName: node
+  linkType: hard
+
+"@zag-js/switch@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/switch@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/focus-visible": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/20923cae6aaff9a2c3faceb01a453ce2be7faec9e4d2307047b2c86a1fa163a0dfd0fa9f59341c1866f85bc79f1755e55f47592d02c1a247762d3210b9e4d739
+  languageName: node
+  linkType: hard
+
+"@zag-js/tabs@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/tabs@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/1770d2e3046a0502dbf5aca1debf8bec279cf1e43255cdb7a0c453dcfbddff11489b14ef8ab74a43040622c937e2173510e49e7330e2097ec19914ab7458de5d
+  languageName: node
+  linkType: hard
+
+"@zag-js/tags-input@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/tags-input@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/auto-resize": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/interact-outside": "npm:1.49.0"
+    "@zag-js/live-region": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/21a3429e93e585265518bb0a25f6a471a298120eb793b3cd751a9d45724fe61446600b3b4cf09927cc0edfef38f22b0e65514c324fb54c1cb74ffd0e7fee9cbc
+  languageName: node
+  linkType: hard
+
+"@zag-js/toast@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/toast@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dismissable": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/717141f4b5ec5ab6a063b4fb20f0c7222a50fac5ebc75c4d4f66b2f67df0b6d9afd6f951bf2fbca2b12e7641aae938a29c175517abb0cc0ce931f21b57003348
+  languageName: node
+  linkType: hard
+
+"@zag-js/toggle-group@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/toggle-group@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/cd15f0ea23fa0989674821555e334dd174bf5076e89fcaaf7f5931a8801f2e058e431654b2849ff5aac858521196cdebc52433018fd9206e18bd927965f97088
+  languageName: node
+  linkType: hard
+
+"@zag-js/tooltip@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/tooltip@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/focus-visible": "npm:1.49.0"
+    "@zag-js/popper": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/0375b5ce5693f509b0dc4a1f82a97bf9b76e005233ab8304e5f38ff33de1cbe8142d22cc9a2c19a56a30dc0050aed011165eb593fac0d64304492aec1b906f83
+  languageName: node
+  linkType: hard
+
+"@zag-js/tree-view@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/tree-view@npm:1.49.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.49.0"
+    "@zag-js/collection": "npm:1.49.0"
+    "@zag-js/core": "npm:1.49.0"
+    "@zag-js/dom-query": "npm:1.49.0"
+    "@zag-js/types": "npm:1.49.0"
+    "@zag-js/utils": "npm:1.49.0"
+  checksum: 10c0/a11d66b94c21755f55d348d77269a8f40e7aa14d284cc290570d724508b564699863511626555cc41de5ef45e13fd72fae4c8ce980790dea189d3af8f47b5473
+  languageName: node
+  linkType: hard
+
+"@zag-js/types@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/types@npm:1.49.0"
+  dependencies:
+    csstype: "npm:3.2.3"
+  checksum: 10c0/04c767882b48837edd393df7b6ecea892baf7aee806ca399bc879f025f050acba2b3ac01241527606a655d7e300250af3c7a43f09cbcfa7dd195e6bdf18b5293
+  languageName: node
+  linkType: hard
+
+"@zag-js/utils@npm:1.49.0":
+  version: 1.49.0
+  resolution: "@zag-js/utils@npm:1.49.0"
+  checksum: 10c0/2624e202312f34544f8e053b24f7eb870606cb7a224c209c49d610920e7ca875b7c74d8b8ccefbfe68af8d7ecb3632123f1a530b4c633b6484a9350d86b7aa13
+  languageName: node
+  linkType: hard
+
 "abab@npm:^2.0.5, abab@npm:^2.0.6":
   version: 2.0.6
   resolution: "abab@npm:2.0.6"
@@ -2396,20 +3131,23 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "anki@workspace:."
   dependencies:
-    "@awesome.me/webawesome": "npm:^3.15.0"
     "@bufbuild/buf": "npm:^1.74.0"
     "@bufbuild/protobuf": "npm:^1.2.1"
     "@bufbuild/protoc-gen-es": "npm:^1.8.0"
     "@floating-ui/dom": "npm:^1.8.0"
     "@fluent/bundle": "npm:^0.19.1"
+    "@lucide/svelte": "npm:^1.0.0"
     "@mdi/svg": "npm:^7.0.96"
     "@playwright/test": "npm:^1.62.1"
     "@poppanator/sveltekit-svg": "npm:^5.0.0"
     "@popperjs/core": "npm:^2.11.8"
+    "@skeletonlabs/skeleton": "npm:^5.0.0"
+    "@skeletonlabs/skeleton-svelte": "npm:^5.0.0"
     "@sqltools/formatter": "npm:^1.2.2"
     "@sveltejs/adapter-static": "npm:^4.0.0"
     "@sveltejs/kit": "npm:^3.1.1"
     "@sveltejs/vite-plugin-svelte": "npm:^7.0.0"
+    "@tailwindcss/vite": "npm:^4.0.0"
     "@types/bootstrap": "npm:^5.2.11"
     "@types/codemirror": "npm:^5.60.0"
     "@types/d3": "npm:^7.0.0"
@@ -2458,6 +3196,7 @@ __metadata:
     svelte-preprocess: "npm:^6.0.5"
     svelte-preprocess-esbuild: "npm:^3.0.1"
     svgo: "npm:^3.3.5"
+    tailwindcss: "npm:^4.0.0"
     tslib: "npm:^2.8.1"
     tsx: "npm:^4.23.12"
     typescript: "npm:^6.0.0"
@@ -2936,20 +3675,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"colorthief@npm:^3.5.0":
-  version: 3.5.0
-  resolution: "colorthief@npm:3.5.0"
-  peerDependencies:
-    sharp: ">=0.33.0"
-  peerDependenciesMeta:
-    sharp:
-      optional: true
-  bin:
-    colorthief: dist/cli.js
-  checksum: 10c0/c6c0ef9ffe14faf90729544d1d5d3e28d9d26f9ebc1be1a23a5f1295c3a2da44c53297b074ca360bf27928c160c03173e03dbfcde6ed701378f4fe918364486a
-  languageName: node
-  linkType: hard
-
 "combined-stream@npm:^1.0.8":
   version: 1.0.8
   resolution: "combined-stream@npm:1.0.8"
@@ -2970,15 +3695,6 @@ __metadata:
   version: 2.20.3
   resolution: "commander@npm:2.20.3"
   checksum: 10c0/74c781a5248c2402a0a3e966a0a2bba3c054aad144f5c023364be83265e796b20565aa9feff624132ff629aa64e16999fa40a743c10c12f7c61e96a794b99288
-  languageName: node
-  linkType: hard
-
-"composed-offset-position@npm:^0.0.6":
-  version: 0.0.6
-  resolution: "composed-offset-position@npm:0.0.6"
-  peerDependencies:
-    "@floating-ui/utils": ^0.2.5
-  checksum: 10c0/aa8f91a8744806855b8019537c40a6f6fc61a8054d9f46b0b0c1feafadfb07d62fb660bf68db5e7ac9a339780046526e6c64402b6cdd25f3d6a4e06880c2c9b4
   languageName: node
   linkType: hard
 
@@ -3104,6 +3820,13 @@ __metadata:
   dependencies:
     cssom: "npm:~0.3.6"
   checksum: 10c0/863400da2a458f73272b9a55ba7ff05de40d850f22eb4f37311abebd7eff801cf1cd2fb04c4c92b8c3daed83fe766e52e4112afb7bc88d86c63a9c2256a7d178
+  languageName: node
+  linkType: hard
+
+"csstype@npm:3.2.3":
+  version: 3.2.3
+  resolution: "csstype@npm:3.2.3"
+  checksum: 10c0/cd29c51e70fa822f1cecd8641a1445bed7063697469d35633b516e60fe8c1bde04b08f6c5b6022136bb669b64c63d4173af54864510fbb4ee23281801841a3ce
   languageName: node
   linkType: hard
 
@@ -3542,13 +4265,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"data-uri-to-buffer@npm:^4.0.0":
-  version: 4.0.1
-  resolution: "data-uri-to-buffer@npm:4.0.1"
-  checksum: 10c0/20a6b93107597530d71d4cb285acee17f66bcdfc03fd81040921a81252f19db27588d87fc8fc69e1950c55cfb0bf8ae40d0e5e21d907230813eb5d5a7f9eb45b
-  languageName: node
-  linkType: hard
-
 "data-urls@npm:^3.0.1":
   version: 3.0.2
   resolution: "data-urls@npm:3.0.2"
@@ -3921,7 +4637,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"enhanced-resolve@npm:^5.10.0":
+"enhanced-resolve@npm:^5.24.5":
   version: 5.27.3
   resolution: "enhanced-resolve@npm:5.27.3"
   dependencies:
@@ -3935,13 +4651,6 @@ __metadata:
   version: 4.5.0
   resolution: "entities@npm:4.5.0"
   checksum: 10c0/5b039739f7621f5d1ad996715e53d964035f75ad3b9a4d38c6b3804bb226e282ffeae2443624d8fdd9c47d8e926ae9ac009c54671243f0c3294c26af7cc85250
-  languageName: node
-  linkType: hard
-
-"entities@npm:^6.0.0":
-  version: 6.0.1
-  resolution: "entities@npm:6.0.1"
-  checksum: 10c0/ed836ddac5acb34341094eb495185d527bd70e8632b6c0d59548cbfa23defdbae70b96f9a405c82904efa421230b5b3fd2283752447d737beffd3f3e6ee74414
   languageName: node
   linkType: hard
 
@@ -4794,16 +5503,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fetch-blob@npm:^3.1.2, fetch-blob@npm:^3.1.4":
-  version: 3.2.0
-  resolution: "fetch-blob@npm:3.2.0"
-  dependencies:
-    node-domexception: "npm:^1.0.0"
-    web-streams-polyfill: "npm:^3.0.3"
-  checksum: 10c0/60054bf47bfa10fb0ba6cb7742acec2f37c1f56344f79a70bb8b1c48d77675927c720ff3191fa546410a0442c998d27ab05e9144c32d530d8a52fbe68f843b69
-  languageName: node
-  linkType: hard
-
 "file-entry-cache@npm:^6.0.1":
   version: 6.0.1
   resolution: "file-entry-cache@npm:6.0.1"
@@ -4888,15 +5587,6 @@ __metadata:
     hasown: "npm:^2.0.4"
     mime-types: "npm:^2.1.35"
   checksum: 10c0/43947a77bf0ff45c6ceed789778982d47a3f3e720a74b71721174ebf3310a5f1a8be1d6b38a3ee3688e8a18a2c4273073ec0844cd37efda3eaf46d41c9c318ff
-  languageName: node
-  linkType: hard
-
-"formdata-polyfill@npm:^4.0.10":
-  version: 4.0.10
-  resolution: "formdata-polyfill@npm:4.0.10"
-  dependencies:
-    fetch-blob: "npm:^3.1.2"
-  checksum: 10c0/5392ec484f9ce0d5e0d52fb5a78e7486637d516179b0eb84d81389d7eccf9ca2f663079da56f761355c0a65792810e3b345dc24db9a8bbbcf24ef3c8c88570c6
   languageName: node
   linkType: hard
 
@@ -5886,6 +6576,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"jiti@npm:^2.7.0":
+  version: 2.7.0
+  resolution: "jiti@npm:2.7.0"
+  bin:
+    jiti: lib/jiti-cli.mjs
+  checksum: 10c0/1b1e2310a490dce1aeea3da5f5dfe18273516c20ce48be2e98eb8ea452d5f3dcc8fd0cfd6d28b4052a24c5dbab6e3089b2d7e79f0bce7915b10d750929563c42
+  languageName: node
+  linkType: hard
+
 "jquery-ui-dist@npm:^1.12.1":
   version: 1.13.3
   resolution: "jquery-ui-dist@npm:1.13.3"
@@ -6123,7 +6822,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lightningcss@npm:^1.33.0":
+"lightningcss@npm:1.33.0, lightningcss@npm:^1.33.0":
   version: 1.33.0
   resolution: "lightningcss@npm:1.33.0"
   dependencies:
@@ -6170,37 +6869,6 @@ __metadata:
   version: 2.1.0
   resolution: "lilconfig@npm:2.1.0"
   checksum: 10c0/64645641aa8d274c99338e130554abd6a0190533c0d9eb2ce7ebfaf2e05c7d9961f3ffe2bfa39efd3b60c521ba3dd24fa236fe2775fc38501bf82bf49d4678b8
-  languageName: node
-  linkType: hard
-
-"lit-element@npm:^4.0.4, lit-element@npm:^4.2.0":
-  version: 4.2.2
-  resolution: "lit-element@npm:4.2.2"
-  dependencies:
-    "@lit-labs/ssr-dom-shim": "npm:^1.5.0"
-    "@lit/reactive-element": "npm:^2.1.0"
-    lit-html: "npm:^3.3.0"
-  checksum: 10c0/114ab5837f1f9e03a30b1ed1c055fa0e31f01e444464e5ab0453ef88be12d778508235533267c42614d323e3048ee58f865b5c612948a53bd6219abca404c710
-  languageName: node
-  linkType: hard
-
-"lit-html@npm:^3.1.2, lit-html@npm:^3.3.0":
-  version: 3.3.3
-  resolution: "lit-html@npm:3.3.3"
-  dependencies:
-    "@types/trusted-types": "npm:^2.0.2"
-  checksum: 10c0/84e57314412ff385cc67fc482d26b77057370e2cfe3c6495cc45f692bdad840d5ed0519ddddcfae1d043bb098c66daa7e807593d5a21ac72094da14274497879
-  languageName: node
-  linkType: hard
-
-"lit@npm:^3.1.2, lit@npm:^3.2.1":
-  version: 3.3.3
-  resolution: "lit@npm:3.3.3"
-  dependencies:
-    "@lit/reactive-element": "npm:^2.1.0"
-    lit-element: "npm:^4.2.0"
-    lit-html: "npm:^3.3.0"
-  checksum: 10c0/11b6175ebffce92f4cf835ddd8a198d49707c27f34b0a7c538d2cb294f6c2fb7ff40aabd3589fcf0c2ed162404faaf2bb7c966fad9024bb9e02d013e2d5aa0b5
   languageName: node
   linkType: hard
 
@@ -6289,6 +6957,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"magic-string@npm:^1.1.0":
+  version: 1.5.0
+  resolution: "magic-string@npm:1.5.0"
+  dependencies:
+    "@jridgewell/sourcemap-codec": "npm:^1.6.0"
+  checksum: 10c0/f0faabd1e35546fa2261f4d8f5e10d9705b6a6744efe1ad7e34e735d60950a12e54f39d1bfe7378015ee2ece7f2c5ef4729e237d4d125f88276f5662368f6cbb
+  languageName: node
+  linkType: hard
+
 "magicast@npm:^0.5.2":
   version: 0.5.5
   resolution: "magicast@npm:0.5.5"
@@ -6325,15 +7002,6 @@ __metadata:
     promise-retry: "npm:^2.0.1"
     ssri: "npm:^12.0.0"
   checksum: 10c0/c40efb5e5296e7feb8e37155bde8eb70bc57d731b1f7d90e35a092fde403d7697c56fb49334d92d330d6f1ca29a98142036d6480a12681133a0a1453164cb2f0
-  languageName: node
-  linkType: hard
-
-"marked@npm:^11.2.0":
-  version: 11.2.0
-  resolution: "marked@npm:11.2.0"
-  bin:
-    marked: bin/marked.js
-  checksum: 10c0/4713cceabdcd0b4de9a156d601a55ae7e9091cd89ba75d8283042ddbbedb7cd765e02445a80be01131aa24a79003346fc650d66bf4423f7aa186dcc46b403849
   languageName: node
   linkType: hard
 
@@ -6378,13 +7046,6 @@ __metadata:
   version: 1.4.1
   resolution: "merge2@npm:1.4.1"
   checksum: 10c0/254a8a4605b58f450308fc474c82ac9a094848081bf4c06778200207820e5193726dc563a0d2c16468810516a5c97d9d3ea0ca6585d23c58ccfff2403e8dbbeb
-  languageName: node
-  linkType: hard
-
-"microlighter@npm:^2.2.0":
-  version: 2.2.0
-  resolution: "microlighter@npm:2.2.0"
-  checksum: 10c0/7c600b723ad86d9f44471a2b82e182384e1da23957c3620d7c4679669b486b3c8dd51909b04b5c3f9430bdb7efe8d7a7720e1d959c5c97bc96a882504f2a829d
   languageName: node
   linkType: hard
 
@@ -6578,15 +7239,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nanoid@npm:^5.1.5":
-  version: 5.1.16
-  resolution: "nanoid@npm:5.1.16"
-  bin:
-    nanoid: bin/nanoid.js
-  checksum: 10c0/04b4f96237f5639716da0e98f453361b313bebaf458bb67dea2d384724fc8b3340a28f032a4373052150bcf3b801d122e291d81ae4fc522969f55c134f4401a3
-  languageName: node
-  linkType: hard
-
 "natural-compare-lite@npm:^1.4.0":
   version: 1.4.0
   resolution: "natural-compare-lite@npm:1.4.0"
@@ -6631,24 +7283,6 @@ __metadata:
   dependencies:
     node-gyp: "npm:latest"
   checksum: 10c0/fb32a206276d608037fa1bcd7e9921e177fe992fc610d098aa3128baca3c0050fc1e014fa007e9b3874cf865ddb4f5bd9f43ccb7cbbbe4efaff6a83e920b17e9
-  languageName: node
-  linkType: hard
-
-"node-domexception@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "node-domexception@npm:1.0.0"
-  checksum: 10c0/5e5d63cda29856402df9472335af4bb13875e1927ad3be861dc5ebde38917aecbf9ae337923777af52a48c426b70148815e890a5d72760f1b4d758cc671b1a2b
-  languageName: node
-  linkType: hard
-
-"node-fetch@npm:^3.2.8":
-  version: 3.3.2
-  resolution: "node-fetch@npm:3.3.2"
-  dependencies:
-    data-uri-to-buffer: "npm:^4.0.0"
-    fetch-blob: "npm:^3.1.4"
-    formdata-polyfill: "npm:^4.0.10"
-  checksum: 10c0/f3d5e56190562221398c9f5750198b34cf6113aa304e34ee97c94fd300ec578b25b2c2906edba922050fce983338fde0d5d34fcb0fc3336ade5bd0e429ad7538
   languageName: node
   linkType: hard
 
@@ -6898,15 +7532,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"parse5@npm:^7.0.0, parse5@npm:^7.1.1":
-  version: 7.3.0
-  resolution: "parse5@npm:7.3.0"
-  dependencies:
-    entities: "npm:^6.0.0"
-  checksum: 10c0/7fd2e4e247e85241d6f2a464d0085eed599a26d7b0a5233790c49f53473232eb85350e8133344d9b3fd58b89339e7ad7270fe1f89d28abe50674ec97b87f80b5
-  languageName: node
-  linkType: hard
-
 "path-exists@npm:^4.0.0":
   version: 4.0.0
   resolution: "path-exists@npm:4.0.0"
@@ -7130,6 +7755,22 @@ __metadata:
     err-code: "npm:^2.0.2"
     retry: "npm:^0.12.0"
   checksum: 10c0/9c7045a1a2928094b5b9b15336dcd2a7b1c052f674550df63cc3f36cd44028e5080448175b6f6ca32b642de81150f5e7b1a98b728f15cb069f2dd60ac2616b96
+  languageName: node
+  linkType: hard
+
+"proxy-compare@npm:^3.0.0":
+  version: 3.0.1
+  resolution: "proxy-compare@npm:3.0.1"
+  checksum: 10c0/1e3631ef32603d4de263860ce02d84b48384dce9b62238b2148b3c58a4e4ec5b06644615dcc196a339f73b9695443317099d55a9173e02ce8492088c9330c00b
+  languageName: node
+  linkType: hard
+
+"proxy-memoize@npm:3.0.1":
+  version: 3.0.1
+  resolution: "proxy-memoize@npm:3.0.1"
+  dependencies:
+    proxy-compare: "npm:^3.0.0"
+  checksum: 10c0/cfdd442365fb7081dcba427ded75a8a9b68af17e72eef8098aa2e6d625914ac4152021832c631f071660d2f61ec18aaaa07ec77142abaa50b12dcaa845de8e4c
   languageName: node
   linkType: hard
 
@@ -8240,6 +8881,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"tailwindcss@npm:4.3.5, tailwindcss@npm:^4.0.0":
+  version: 4.3.5
+  resolution: "tailwindcss@npm:4.3.5"
+  checksum: 10c0/a02a1759cc3aaad5d9b5da7919bc2d5570432960e0f933be752185ced814fc8a193885effd9628bc3067c81552c13293e469b8e46e5a43b148dbfc97f00b5994
+  languageName: node
+  linkType: hard
+
 "tapable@npm:^2.3.3":
   version: 2.3.6
   resolution: "tapable@npm:2.3.6"
@@ -8626,6 +9274,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"uqr@npm:0.1.3":
+  version: 0.1.3
+  resolution: "uqr@npm:0.1.3"
+  checksum: 10c0/7e0ef173b736fb5c93179659b4fe0720c803d45fa8628aaf2715a399b33a15a3d26d9001e05e026421d544a814e971cf0fa66b481edb649d256e7a17d79777c0
+  languageName: node
+  linkType: hard
+
 "uri-js@npm:^4.2.2":
   version: 4.4.1
   resolution: "uri-js@npm:4.4.1"
@@ -8871,13 +9526,6 @@ __metadata:
   dependencies:
     xml-name-validator: "npm:^4.0.0"
   checksum: 10c0/8c455303ee2aec813f8688f4a1618b78d2fd90156a233c8ef60b853418a6b23f00fe86b680f7584f48d1c2348ee0677ad43be6fb6fcc032130cfda4de8c7188e
-  languageName: node
-  linkType: hard
-
-"web-streams-polyfill@npm:^3.0.3":
-  version: 3.3.3
-  resolution: "web-streams-polyfill@npm:3.3.3"
-  checksum: 10c0/64e855c47f6c8330b5436147db1c75cb7e7474d924166800e8e2aab5eb6c76aac4981a84261dd2982b3e754490900b99791c80ae1407a9fa0dcff74f82ea3a7f
   languageName: node
   linkType: hard
 

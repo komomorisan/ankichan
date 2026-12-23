@@ -4,6 +4,7 @@ import svg from "@poppanator/sveltekit-svg";
 import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
+import tailwindcss from "@tailwindcss/vite";
 import { realpathSync } from "fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -29,6 +30,7 @@ const configure = (proxy: any, _options: any) => {
 
 const viteConfig = defineViteConfig({
     plugins: [
+        tailwindcss(),
         sveltekit({
             // preprocess() slows things down by about 10%, but allows us to use :global { ... }
             preprocess: [vitePreprocess(), preprocess()],
